@@ -78,6 +78,16 @@
       background-image: radial-gradient(#d8d1c5 0.75px, transparent 0.75px);
       background-size: 16px 16px;
     }
+    .accordion-body {
+      display: none;
+    }
+    .accordion-item.open .accordion-body {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -143,7 +153,8 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
     <!-- ==================== TAB 1: ASSESSMENT ==================== -->
-    <section id="tab-assessment" class="tab-panel active space-y-6">
+    <section id="tab-assessment" class="tab-panel active space-y-8">
+      <!-- Hero Thesis Banner -->
       <div class="rounded-2xl bg-[#133A2E] text-white p-6 sm:p-8 relative overflow-hidden shadow-sm">
         <div class="max-w-3xl relative z-10 space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-medium">
@@ -161,11 +172,12 @@
         </div>
       </div>
 
+      <!-- Persona Selector + Mock Upload -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-8 space-y-4">
           <div>
             <h2 class="text-lg font-bold text-[#133A2E]">Metabolic & Sarcopenia Risk Assessment</h2>
-            <p class="text-xs sm:text-sm text-neutral-600">Select an Indian patient profile below to load their biomarker dashboard, titration plan, and Didi kitchen voice note.</p>
+            <p class="text-xs sm:text-sm text-neutral-600">Select an Indian patient profile below to load their biomarker dashboard, titration plan, Didi kitchen voice note, and auto-matched refills.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -257,6 +269,122 @@
             <p>• Endocrinologist-supervised generic titration</p>
             <p>• Verified 2–8°C cold-chain pen authenticity</p>
             <p>• Built for Indian households with domestic cooks</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCROLL DEPTH UPGRADE 1: WHY NOW & WHITESPACE MATRIX -->
+      <div class="pt-4 border-t border-[#E7E3DA] space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C86D51]">Market Inflection & Competitive Whitespace</span>
+            <h2 class="text-xl font-extrabold text-[#133A2E]">Why Now — And Why Incumbents Miss This Wedge</h2>
+          </div>
+          <span class="text-xs text-neutral-500">Scroll summary for VC diligence</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Price Cliff Visual -->
+          <div class="lg:col-span-5 rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#133A2E] bg-[#E8F0EC] px-2.5 py-0.5 rounded-full">The March 2026 Price Shock</span>
+              <h3 class="font-bold text-base text-[#133A2E] pt-1">Where Value Migrates After Patent Expiry</h3>
+              <p class="text-xs text-neutral-600 leading-relaxed">
+                With Novo Nordisk's core Indian semaglutide patent expiring in March 2026, monthly therapy prices collapsed—unlocking mass-affluent urban demand while compressing pure-play pharmacy margins.
+              </p>
+            </div>
+
+            <div class="space-y-3.5 pt-1">
+              <!-- Bar 1: Pre-Expiry -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-semibold text-neutral-700">Pre-March 2026 (Branded Molecule)</span>
+                  <span class="font-mono font-bold text-neutral-800">~₹16,400 / mo</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-[#EFECE6] overflow-hidden">
+                  <div class="h-full bg-neutral-400 rounded-full" style="width: 100%"></div>
+                </div>
+                <p class="text-[11px] text-neutral-500">Drug cost absorbed almost the entire patient budget; little room for wrap-around care.</p>
+              </div>
+
+              <!-- Bar 2: Post-Expiry Generic -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-semibold text-neutral-700">Post-March 2026 (Indian Generics)</span>
+                  <span class="font-mono font-bold text-[#C86D51]">₹1,300 – ₹3,500 / mo</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-[#EFECE6] overflow-hidden">
+                  <div class="h-full bg-[#C86D51] rounded-full" style="width: 20%"></div>
+                </div>
+                <p class="text-[11px] text-neutral-500">Molecule commoditizes (~80–90% drop), sparking unsupervised buying & muscle-loss rebound.</p>
+              </div>
+
+              <!-- Bar 3: KayaRx Integrated Membership -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-semibold text-[#133A2E]">KayaRx Full-Stack Membership</span>
+                  <span class="font-mono font-bold text-[#133A2E]">₹3,999 / mo</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-[#EFECE6] overflow-hidden flex">
+                  <div class="h-full bg-[#C86D51]" style="width: 16%" title="Generic COGS"></div>
+                  <div class="h-full bg-[#133A2E]" style="width: 24%" title="Biomarkers, Titration, Cold-Chain & Kitchen OS"></div>
+                </div>
+                <p class="text-[11px] text-[#133A2E] font-medium">Captures durable ~30% illustrative contribution margin via diagnostics, titration & nutrition lock-in.</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-[#FAFAF7] border border-[#EDE9E0] p-3 text-[11px] text-neutral-600">
+              <strong class="text-[#133A2E]">Market Momentum:</strong> India's GLP-1 category crossed ~₹1,446 Cr in MAT Feb 2026 (~178% YoY) even <em>before</em> mass generic entry unlocked Tier-1 & Tier-2 affordability.
+            </div>
+          </div>
+
+          <!-- Right: Competitive Whitespace Table -->
+          <div class="lg:col-span-7 rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#C86D51] bg-[#FCECE7] px-2.5 py-0.5 rounded-full">Competitive Whitespace</span>
+              <h3 class="font-bold text-base text-[#133A2E] pt-1">Why Existing Indian Players Are Structurally Misaligned</h3>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[#E5E0D6] text-[11px] uppercase tracking-wider text-neutral-500">
+                    <th class="py-2 pr-3 font-semibold">Player Archetype</th>
+                    <th class="py-2 px-2 font-semibold">Core Business</th>
+                    <th class="py-2 pl-2 font-semibold">Structural Blind Spot</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-neutral-100">
+                  <tr>
+                    <td class="py-3 pr-3 font-bold text-neutral-800 whitespace-nowrap">E-Pharmacies<br/><span class="font-normal text-[11px] text-neutral-500">1mg, PharmEasy, Apollo</span></td>
+                    <td class="py-3 px-2 text-neutral-600">High-volume SKU discounting & prescription fulfillment</td>
+                    <td class="py-3 pl-2 text-neutral-700">Incentivized to move boxes, not manage titration, GI side-effects, or lean-muscle retention.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-bold text-neutral-800 whitespace-nowrap">Calorie & Coaching Apps<br/><span class="font-normal text-[11px] text-neutral-500">HealthifyMe, Cult</span></td>
+                    <td class="py-3 px-2 text-neutral-600">Self-logged food tracking & manual nutritionist calls</td>
+                    <td class="py-3 pl-2 text-neutral-700">Heavy logging fatigue; built for solo Western meal-prep—completely ignores Indian domestic cooks (didi/bhaiya).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-bold text-neutral-800 whitespace-nowrap">Offline Endocrinologists<br/><span class="font-normal text-[11px] text-neutral-500">Hospital OPDs & Clinics</span></td>
+                    <td class="py-3 px-2 text-neutral-600">10-minute episodic consults every 3–6 months</td>
+                    <td class="py-3 pl-2 text-neutral-700">Zero between-visit feedback loop on protein floor, strength training, or cold-chain refill adherence.</td>
+                  </tr>
+                  <tr class="bg-[#F3F8F5]">
+                    <td class="py-3 px-2 rounded-l-xl font-extrabold text-[#133A2E] whitespace-nowrap">KayaRx<br/><span class="font-semibold text-[11px] text-emerald-700">Full-Stack Metabolic OS</span></td>
+                    <td class="py-3 px-2 text-[#133A2E] font-medium">Biomarkers + Titration + Cold-Chain + Kitchen Co-Pilot</td>
+                    <td class="py-3 pl-2 pr-2 rounded-r-xl text-[#133A2E] font-semibold">Owns clinical outcomes & the daily household kitchen loop—turning a commoditized pen into a high-retention longevity subscription.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-100 text-xs">
+              <span class="text-neutral-500">Ready to inspect a patient journey end-to-end?</span>
+              <button onclick="selectPersona('rohan', true)" class="px-3.5 py-1.5 rounded-xl bg-[#133A2E] text-white font-semibold hover:bg-[#1E5443] transition">
+                Launch Rohan's Biomarkers →
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -482,7 +610,7 @@
     </section>
 
     <!-- ==================== TAB 4: KITCHEN CO-PILOT & DIDI VOICE NOTE ==================== -->
-    <section id="tab-kitchen" class="tab-panel space-y-6">
+    <section id="tab-kitchen" class="tab-panel space-y-8">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-[#C86D51]">The India-Only Behavioral Wedge</span>
@@ -626,10 +754,36 @@
           </div>
         </div>
       </div>
+
+      <!-- SCROLL DEPTH UPGRADE 2: AUTO-MATCHED NUTRITION & DIAGNOSTICS REFILL BOX -->
+      <div class="pt-4 border-t border-[#E7E3DA] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C86D51]">Second Monetization Engine • Zero Incremental CAC</span>
+            <h3 class="text-xl font-extrabold text-[#133A2E]">Auto-Matched Monthly Add-Ons (From Lab Gaps)</h3>
+            <p id="addons-subtitle" class="text-xs text-neutral-600 mt-0.5">Targeted high-margin private-label refills & diagnostics bundled alongside the monthly cold-chain pen dispatch.</p>
+          </div>
+          <div class="rounded-xl bg-[#133A2E] text-white px-4 py-2.5 text-right shadow-sm">
+            <p class="text-[10px] uppercase tracking-wider text-emerald-200">Illustrative Monthly ARPU Lift</p>
+            <p id="addons-arpu-total" class="text-lg font-extrabold font-mono">+₹1,699 / mo</p>
+          </div>
+        </div>
+
+        <div id="addons-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated dynamically per persona -->
+        </div>
+
+        <div class="rounded-xl bg-[#F3F8F5] border border-[#D4E4DC] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#133A2E]">
+          <span><strong>Commercial Leverage:</strong> Private-label protein & micronutrient refills typically carry ~55–65% gross margins (illustrative)—expanding blended contribution margin even as generic drug prices compress further.</span>
+          <button onclick="switchTab('economics')" class="font-bold underline underline-offset-2 whitespace-nowrap hover:text-[#C86D51]">
+            Inspect Full Unit Economics →
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 5: VC UNIT ECONOMICS ==================== -->
-    <section id="tab-economics" class="tab-panel space-y-6">
+    <section id="tab-economics" class="tab-panel space-y-8">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-[#C86D51]">Interactive Investor View • Stress-Test Live</span>
@@ -748,8 +902,77 @@
           </div>
 
           <p class="text-[11px] text-neutral-500 leading-relaxed">
-            *Illustrative unit economics assuming post-March 2026 Indian generic semaglutide pen pricing (~₹1,500–₹3,500/mo retail; lower bulk clinic procurement) and structured care-clinic contribution margins. Excludes upside from private-label high-protein refills and post-GLP-1 maintenance memberships.
+            *Illustrative unit economics assuming post-March 2026 Indian generic semaglutide pen pricing (~₹1,500–₹3,500/mo retail; lower bulk clinic procurement) and structured care-clinic contribution margins. Excludes upside from private-label high-protein refills (modeled on Tab 4) and post-GLP-1 maintenance memberships.
           </p>
+        </div>
+      </div>
+
+      <!-- SCROLL DEPTH UPGRADE 3: PARTNER PUSHBACK DILIGENCE ACCORDIONS -->
+      <div class="pt-4 border-t border-[#E7E3DA] space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C86D51]">Pre-Empting IC Diligence</span>
+            <h3 class="text-xl font-extrabold text-[#133A2E]">Key Partner Pushbacks & Structural Rebuttals</h3>
+          </div>
+          <span class="text-xs text-neutral-500">Click any question to expand</span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Pushback 1 -->
+          <div class="accordion-item rounded-2xl bg-white border border-[#E5E0D6] shadow-sm overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAFAF7] transition">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#E8F0EC] text-[#133A2E] text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <span class="font-bold text-sm text-[#133A2E]">Regulatory Risk: How does KayaRx navigate India's Telemedicine Practice Guidelines (2020) and CDSCO prescription rules?</span>
+              </div>
+              <svg class="accordion-chevron w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-body px-5 pb-4 pt-1 text-xs sm:text-sm text-neutral-700 leading-relaxed border-t border-neutral-100">
+              KayaRx never operates as an automated prescription mill. Every first-time GLP-1 initiation requires a synchronous video consultation with an NMC-registered MD (Endocrinology/Internal Medicine) paired with baseline lab verification (HbA1c, lipid, renal, thyroid, pancreatitis screening), aligning with Telemedicine Practice Guidelines. Fulfillment routes strictly through licensed Schedule H partner pharmacies using DCGI-approved generic brands with documented 2–8°C cold-chain custody logs.
+            </div>
+          </div>
+
+          <!-- Pushback 2 -->
+          <div class="accordion-item rounded-2xl bg-white border border-[#E5E0D6] shadow-sm overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAFAF7] transition">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#E8F0EC] text-[#133A2E] text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <span class="font-bold text-sm text-[#133A2E]">Post-Weight-Loss Churn: Won't members cancel in Month 6 as soon as they hit their target weight?</span>
+              </div>
+              <svg class="accordion-chevron w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-body px-5 pb-4 pt-1 text-xs sm:text-sm text-neutral-700 leading-relaxed border-t border-neutral-100">
+              Pure GLP-1 resellers face a cliff at Month 6 because patients fear both lifelong injections and rapid rebound. KayaRx is designed around a planned off-ramp: members step down from the ₹3,999/mo active therapy tier into a high-margin <strong>₹1,499/mo Longevity & Kitchen Maintenance tier</strong> covering quarterly 65-biomarker panels, ongoing cook WhatsApp meal calibration, and private-label protein refills—protecting LTV well beyond drug cessation.
+            </div>
+          </div>
+
+          <!-- Pushback 3 -->
+          <div class="accordion-item rounded-2xl bg-white border border-[#E5E0D6] shadow-sm overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAFAF7] transition">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#E8F0EC] text-[#133A2E] text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <span class="font-bold text-sm text-[#133A2E]">Doctor Supply Bottleneck: Endocrinologists are scarce and expensive in India—how does clinical oversight scale?</span>
+              </div>
+              <svg class="accordion-chevron w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-body px-5 pb-4 pt-1 text-xs sm:text-sm text-neutral-700 leading-relaxed border-t border-neutral-100">
+              We use a hub-and-spoke care-pod model rather than 1:1 specialist handholding. Structured AI intake, automated lab-delta summaries, and weekly side-effect triage handle routine check-ins (flagging only red/amber exceptions), while MD Internal Medicine / Diabetologists handle standard titration under senior Endocrinologist protocols—lifting patient-to-doctor ratios sharply while keeping amortized clinical costs around ~₹750/member/month.
+            </div>
+          </div>
+
+          <!-- Pushback 4 -->
+          <div class="accordion-item rounded-2xl bg-white border border-[#E5E0D6] shadow-sm overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAFAF7] transition">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#E8F0EC] text-[#133A2E] text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                <span class="font-bold text-sm text-[#133A2E]">Incumbent Defense: What stops Tata 1mg, Apollo 24/7, or PharmEasy from copying this next quarter?</span>
+              </div>
+              <svg class="accordion-chevron w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-body px-5 pb-4 pt-1 text-xs sm:text-sm text-neutral-700 leading-relaxed border-t border-neutral-100">
+              Incumbent e-pharmacies optimize for transactional GMV and SKU breadth across thousands of medicines—building a daily vernacular household-cook workflow, strength-training accountability, and longitudinal biomarker OS is culturally and operationally orthogonal to discount pharmacy logistics. Over time, KayaRx's longitudinal Indian metabolic + diet-adherence dataset creates a compounding clinical moat that horizontal marketplaces rarely prioritize.
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -781,6 +1004,7 @@
         doctorNote: "Prescribed by Dr. Ananya Deshmukh (MD Endocrinology) • Calibrated for vegetarian sarcopenia risk",
         dietSubtitle: "Closing Rohan's -63g vegetarian protein gap within 1,650 kcal",
         dietFloor: "105g Protein Floor",
+        addonsSubtitle: "Matched to Rohan's vegetarian -63g protein deficit, borderline B12 (210 pg/mL), and high triglycerides.",
         audioFiles: {
           hinglish: "./didi-note.mp3",
           english: "./didi-note-en.mp3"
@@ -799,6 +1023,11 @@
           { meal: "Breakfast (8:30 AM)", swap: "Swap 2 aloo parathas → 2 moong dal chillas stuffed with 60g low-fat paneer + 1 scoop whey/yeast protein", gain: "+38g protein" },
           { meal: "Lunch (Didi Prep)", swap: "1 katori thick dal (1 tsp oil cap) + 100g soya chunk/paneer bhurji + 1 jowar roti + cucumber raita", gain: "+36g protein" },
           { meal: "Dinner (8:00 PM)", swap: "Tofu/paneer tikka stir-fry with sautéed veggies + 150g Greek curd", gain: "+31g protein" }
+        ],
+        addons: [
+          { id: "r1", tag: "Muscle Floor", name: "KayaPro Unflavoured Whey / Yeast Protein (1 kg)", reason: "Closes +24g/day vegetarian protein gap without sweetening dal or smoothies.", price: 1699, defaultSelected: true },
+          { id: "r2", tag: "Lab Deficiency", name: "Methylcobalamin B12 + Algae Omega-3 Stack", reason: "Triggered by B12 (210 pg/mL) & elevated triglycerides (195 mg/dL).", price: 699, defaultSelected: false },
+          { id: "r3", tag: "90-Day Checkpoint", name: "Home DEXA-Proxy + HbA1c Re-Test Slot", reason: "Verifies fat-to-lean mass loss ratio at Month 3 before stepping up dose.", price: 499, defaultSelected: false }
         ]
       },
       priya: {
@@ -816,6 +1045,7 @@
         doctorNote: "Prescribed by Dr. Meera Subramanian (MD Endocrinology) • Low-GI PCOS + Vitamin D repletion protocol",
         dietSubtitle: "Closing Priya's -42g protein gap & stabilizing post-meal glucose spikes",
         dietFloor: "90g Protein Floor",
+        addonsSubtitle: "Matched to Priya's PCOS insulin resistance (16.2 µIU/mL), Vitamin D deficiency (14 ng/mL), and low-normal ferritin.",
         audioFiles: {
           hinglish: "./priya-note.mp3",
           english: "./priya-note-en.mp3"
@@ -834,6 +1064,11 @@
           { meal: "Breakfast (9:00 AM)", swap: "Swap poha/toast → 3 egg-white + 1 whole-egg bhurji + sprouted moong chaat", gain: "+28g protein" },
           { meal: "Lunch (Didi Prep)", swap: "Low-oil palak paneer (100g paneer) + half-cup hand-pounded rice + roasted chana crunch", gain: "+32g protein" },
           { meal: "Evening + Dinner", swap: "1 scoop fermented protein shake post-workout + grilled tofu/egg curry with 1 multigrain phulka", gain: "+30g protein" }
+        ],
+        addons: [
+          { id: "p1", tag: "PCOS Support", name: "Myo-Inositol + Vitamin D3 (60K) + K2 Pack", reason: "Directly addresses Vitamin D deficiency (14 ng/mL) & fasting insulin spike.", price: 899, defaultSelected: true },
+          { id: "p2", tag: "Gut-Friendly", name: "KayaPro Fermented Yeast Protein (Low-GI)", reason: "Zero-lactose, gentle on GLP-1 digestion while protecting lean muscle.", price: 1599, defaultSelected: false },
+          { id: "p3", tag: "Energy Guard", name: "Chelated Iron + Electrolytes Sachets", reason: "Supports low-normal ferritin (24 ng/mL) and prevents GLP-1 fatigue.", price: 449, defaultSelected: false }
         ]
       },
       vikram: {
@@ -851,6 +1086,7 @@
         doctorNote: "Prescribed by Dr. Rajeshwar Rao (MD Endocrinology) • Glycemic + lipid reduction with strict strength floor",
         dietSubtitle: "Closing Vikram's -60g protein gap while lowering saturated fat & LDL",
         dietFloor: "115g Protein Floor",
+        addonsSubtitle: "Matched to Vikram's elevated LDL (158 mg/dL), fatty-liver ALT signal (58 U/L), and 115g daily muscle target.",
         audioFiles: {
           hinglish: "./vikram-note.mp3",
           english: "./vikram-note-en.mp3"
@@ -869,16 +1105,29 @@
           { meal: "Breakfast (8:00 AM)", swap: "4-egg omelette (1 yolk) + spinach + 1 scoop whey isolate in water", gain: "+42g protein" },
           { meal: "Lunch (Office)", swap: "Tandoori chicken/fish bowl (150g lean cut) + dal tadka (low oil) + kachumber salad", gain: "+38g protein" },
           { meal: "Dinner (Didi Prep)", swap: "150g pan-seared chicken breast/pomfret (1 tsp olive oil) + sautéed broccoli & bhindi", gain: "+35g protein" }
+        ],
+        addons: [
+          { id: "v1", tag: "Lean Mass", name: "Zero-Carb Whey Isolate + Creatine Monohydrate", reason: "High-leucine floor for age >40 hypertrophy without adding saturated fat.", price: 2199, defaultSelected: true },
+          { id: "v2", tag: "Lipid Control", name: "Soluble Psyllium Fiber + EPA/DHA Fish Oil", reason: "Targets elevated LDL (158 mg/dL) and mitigates GLP-1 constipation.", price: 799, defaultSelected: false },
+          { id: "v3", tag: "Liver + ApoB", name: "90-Day Extended ApoB & Liver Function Panel", reason: "Tracks ALT (58 U/L) & diabetic HbA1c reversal alongside titration.", price: 599, defaultSelected: false }
         ]
       }
     };
 
     let currentPersonaKey = 'rohan';
-    let voiceLangMode = 'hinglish'; // 'hinglish' or 'english'
+    let voiceLangMode = 'hinglish';
     let isDidiPlaying = false;
     let timerInterval = null;
     let elapsedSec = 0;
     let cachedVoices = [];
+
+    // Track selected add-on IDs per persona
+    const selectedAddonState = {
+      rohan: new Set(['r1']),
+      priya: new Set(['p1']),
+      vikram: new Set(['v1'])
+    };
+
     const availableMp3s = {
       rohan: { hinglish: false, english: false },
       priya: { hinglish: false, english: false },
@@ -936,6 +1185,66 @@
         if (!isDidiPlaying) statusEl.textContent = 'Click Play above to hear the English cook voice note';
       }
       updateAudioBadge();
+    }
+
+    // ==================== ADD-ON REFILL BOX (TAB 4) ====================
+    function renderAddons() {
+      const p = PERSONAS[currentPersonaKey];
+      const activeSet = selectedAddonState[currentPersonaKey];
+      document.getElementById('addons-subtitle').textContent = p.addonsSubtitle;
+
+      const grid = document.getElementById('addons-grid');
+      grid.innerHTML = p.addons.map(item => {
+        const isAdded = activeSet.has(item.id);
+        return `
+          <div class="rounded-2xl bg-white border ${isAdded ? 'border-2 border-[#133A2E]' : 'border-[#E5E0D6]'} p-4 shadow-sm flex flex-col justify-between gap-3 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${isAdded ? 'bg-[#E8F0EC] text-[#133A2E]' : 'bg-neutral-100 text-neutral-600'}">${item.tag}</span>
+                <span class="font-mono text-xs font-extrabold text-[#133A2E]">₹${item.price.toLocaleString('en-IN')}/mo</span>
+              </div>
+              <h4 class="font-bold text-sm text-neutral-900 leading-snug">${item.name}</h4>
+              <p class="text-xs text-neutral-600 leading-relaxed">${item.reason}</p>
+            </div>
+            <button
+              onclick="toggleAddon('${item.id}')"
+              class="w-full py-2 rounded-xl text-xs font-semibold transition ${
+                isAdded
+                  ? 'bg-[#133A2E] text-white hover:bg-[#1E5443]'
+                  : 'bg-[#EFECE6] text-[#133A2E] hover:bg-[#133A2E] hover:text-white'
+              }"
+            >
+              ${isAdded ? 'Added to Monthly Box ✓' : '+ Add to Monthly Box'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Recalculate ARPU lift
+      const totalLift = p.addons
+        .filter(item => activeSet.has(item.id))
+        .reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('addons-arpu-total').textContent =
+        totalLift > 0 ? `+₹${totalLift.toLocaleString('en-IN')} / mo` : '₹0 / mo';
+    }
+
+    function toggleAddon(addonId) {
+      const activeSet = selectedAddonState[currentPersonaKey];
+      if (activeSet.has(addonId)) {
+        activeSet.delete(addonId);
+      } else {
+        activeSet.add(addonId);
+      }
+      renderAddons();
+    }
+
+    // ==================== PARTNER PUSHBACK ACCORDIONS (TAB 5) ====================
+    function toggleAccordion(btnEl) {
+      const item = btnEl.closest('.accordion-item');
+      if (!item) return;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
     }
 
     // ==================== TAB NAVIGATION ====================
@@ -1030,6 +1339,7 @@
       `).join('');
 
       renderDidiTranscript();
+      renderAddons();
 
       if (autoJump) {
         switchTab('biomarkers');
@@ -1162,7 +1472,6 @@
       const synth = window.speechSynthesis;
       const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
 
-      // Prefer local Indian English first, then any local English voice (avoids hanging cloud voices)
       const localEnIn = voices.find(v => v.localService && v.lang && v.lang.toLowerCase() === 'en-in');
       const localEn = voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en'));
       const anyEnIn = voices.find(v => v.lang && v.lang.toLowerCase() === 'en-in');
