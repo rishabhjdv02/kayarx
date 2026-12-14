@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KayaRx — Post-Patent Metabolic & Muscle-Preservation OS • India</title>
+
+  <!-- Google Fonts: Fraunces (Editorial/Clinical Display) & Plus Jakarta Sans (UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: '#F8F7F4',
+            hairline: '#E7E5E0',
+            forest: {
+              DEFAULT: '#12372A',
+              light: '#1E4D3B',
+              dark: '#0B241B',
+            },
+            sage: {
+              DEFAULT: '#E8F0EC',
+              mid: '#C7DBD1',
+            },
+            terracotta: {
+              DEFAULT: '#C86446',
+              light: '#FDF2EE',
+            },
+            charcoal: '#18181B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #18181B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Custom Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #E7E5E0;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #12372A;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Waveform animation for Cook WhatsApp Voice Note */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .wave-bar {
+      transform-origin: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .wave-playing .wave-bar {
+      animation: wavePulse 0.85s ease-in-out infinite;
+    }
+
+    /* Subtle scrollbar hiding for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Fade-in transition for tab panels */
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Brand + Active Patient Pill -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-forest flex items-center justify-center text-white shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"></path>
+              <path d="M12 22V12"></path>
+              <path d="M12 12L4 7"></path>
+              <path d="M12 12l8-5"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-xl font-semibold tracking-tight text-forest">KayaRx</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sage text-forest border border-sage-mid">
+                Post-Patent 2026
+              </span>
+            </div>
+            <p class="text-[11px] text-zinc-500 font-medium leading-tight">Metabolic &amp; Muscle-Preservation OS • India</p>
+          </div>
+        </div>
+
+        <!-- Active Patient Pill (Persists across all tabs) -->
+        <div id="active-patient-pill" class="flex items-center gap-2.5 bg-white border border-hairline rounded-full pl-2 pr-3.5 py-1.5 shadow-sm">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Bottom Row: 5 Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar" aria-label="Main Navigation">
+        <button onclick="switchTab('intake')" data-tab="intake" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span>1. Clinical Intake</span>
+        </button>
+        <button onclick="switchTab('biomarkers')" data-tab="biomarkers" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>2. Biomarker OS</span>
+        </button>
+        <button onclick="switchTab('rx')" data-tab="rx" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="thermometer-snowflake" class="w-4 h-4"></i>
+          <span>3. Rx &amp; Cold-Chain</span>
+        </button>
+        <button onclick="switchTab('rasoi')" data-tab="rasoi" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          <span>4. Rasoi &amp; Muscle</span>
+        </button>
+        <button onclick="switchTab('vc')" data-tab="vc" class="nav-tab-vc ml-auto whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-forest text-white hover:bg-forest-light shadow-sm">
+          <i data-lucide="trending-up" class="w-4 h-4"></i>
+          <span>5. VC Unit Economics</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: CLINICAL INTAKE, LAB UPLOAD & ELIGIBILITY TRIAGE      -->
+    <!-- ============================================================ -->
+    <section id="tab-intake" class="tab-panel space-y-6">
+      <!-- March 2026 Inflection Hero Banner -->
+      <div class="bg-forest text-white rounded-2xl p-6 sm:p-7 relative overflow-hidden shadow-sm">
+        <div class="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="max-w-3xl space-y-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-sage text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              India Semaglutide Patent Expiry • March 2026 Inflection
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
+              Post-Patent Generic Semaglutide (₹1,300–₹3,500/mo) commoditized the molecule.
+            </h1>
+            <p class="text-sm sm:text-base text-white/80 leading-relaxed">
+              KayaRx owns the durable clinical layer: NMC endocrinologist titration, verified 2–8°C cold-chain authenticity, quarterly biomarkers, and Indian-diet muscle preservation.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+            <button onclick="simulateLabUpload()" class="px-4 py-2.5 rounded-xl bg-white text-forest font-semibold text-sm hover:bg-sage transition-colors flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+              <span>Upload Lab PDF (1mg / Lal PathLabs)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulated Lab Extraction Progress Bar (Hidden by default) -->
+        <div id="lab-upload-progress" class="hidden mt-5 bg-black/25 border border-white/15 rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs font-medium text-white/90 mb-2">
+            <span id="lab-upload-status" class="flex items-center gap-2">
+              <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
+              Parsing 42 biomarkers from Lab PDF...
+            </span>
+            <span id="lab-upload-pct">0%</span>
+          </div>
+          <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+            <div id="lab-upload-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Indian Patient Selector -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-display text-xl font-semibold text-charcoal">Select Sample Indian Patient</h2>
+            <p class="text-xs text-zinc-500">Switching personas dynamically updates all biomarkers, 24-week body composition charts, titration schedules, and kitchen protocols.</p>
+          </div>
+        </div>
+        <div id="persona-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Split Grid: Medical Eligibility Triage + Instant Readiness Output -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Medical Eligibility & Safety Triage Checklist -->
+        <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">Mandatory Clinical Guardrails</span>
+              <h3 class="font-display text-lg font-semibold text-charcoal mt-0.5">Medical Eligibility &amp; Contraindication Triage</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Toggle any red-flag condition below to test KayaRx's automated clinical safety block.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-sage text-forest text-[11px] font-semibold shrink-0">CDSCO / NMC Protocol</span>
+          </div>
+
+          <div id="contraindication-list" class="divide-y divide-hairline border-t border-b border-hairline">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Dynamic Clinical Block Banner (shown when any contraindication is toggled ON) -->
+          <div id="contraindication-banner" class="hidden rounded-xl bg-terracotta-light border border-terracotta/40 p-4 flex items-start gap-3">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+            <div class="text-xs sm:text-sm">
+              <p class="font-semibold text-terracotta">GLP-1 Contraindicated — Automated Clinical Safety Block Active</p>
+              <p class="text-zinc-700 mt-1">
+                Patient cannot be prescribed semaglutide. KayaRx automatically routes this profile to the <strong>Non-Pharmacological Metabolic Track + Endocrinologist Review</strong> (quarterly biomarkers, Rasoi protein protocol, and resistance coaching).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Instant Clinical Output Card -->
+        <div class="lg:col-span-5 bg-white border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div id="intake-readiness-card" class="space-y-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <button onclick="switchTab('biomarkers')" class="w-full py-3 px-4 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-forest-light transition-colors flex items-center justify-center gap-2 shadow-sm">
+            <span>View Full Biomarker OS</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: BIOMARKER OS & 24-WEEK BODY COMPOSITION ENGINE        -->
+    <!-- ============================================================ -->
+    <section id="tab-biomarkers" class="tab-panel hidden space-y-6">
+      <!-- Top 4 KPI Cards -->
+      <div id="biomarker-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Interactive 24-Week Body Composition Simulation -->
+      <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">24-Week Clinical Trajectory Engine</span>
+            <h2 class="font-display text-xl font-semibold text-charcoal mt-0.5">Unsupervised Generic GLP-1 vs. KayaRx Protocol</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">
+              Indian carb-heavy diets average ~40–50g protein/day. Without resistance &amp; a protein floor, up to ~32% of GLP-1 weight loss comes from lean skeletal muscle.
+            </p>
+          </div>
+          <!-- Chart Mode Toggle -->
+          <div class="inline-flex p-1 bg-ivory border border-hairline rounded-xl self-start">
+            <button onclick="setChartMode('weight')" id="btn-chart-weight" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+              Body Weight (kg)
+            </button>
+            <button onclick="setChartMode('muscle')" id="btn-chart-muscle" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+              Lean Muscle Retention (kg)
+            </button>
+          </div>
+        </div>
+
+        <div class="relative h-72 sm:h-80 w-full">
+          <canvas id="bodyCompChart"></canvas>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="flex items-start gap-2.5 bg-sage/60 rounded-xl p-3">
+            <span class="w-3 h-3 rounded-full bg-forest shrink-0 mt-0.5"></span>
+            <p class="text-zinc-700"><strong class="text-forest">KayaRx Protocol:</strong> Titrated GLP-1 + 1.4g/kg protein floor + 3x/wk hypertrophy preserves <strong>~94%+ lean skeletal muscle</strong> while driving deep visceral fat &amp; HbA1c reduction.</p>
+          </div>
+          <div class="flex items-start gap-2.5 bg-terracotta-light rounded-xl p-3">
+            <span class="w-3 h-3 rounded-full bg-terracotta shrink-0 mt-0.5"></span>
+            <p class="text-zinc-700"><strong class="text-terracotta">Unsupervised Generic:</strong> Rapid scale drop masked by <strong>~32% lean mass loss</strong>, lowering Resting Metabolic Rate and triggering rebound once off-drug.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Function Health-Style Categorized Biomarker Matrix -->
+      <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-xl font-semibold text-charcoal">Longitudinal Biomarker Matrix</h3>
+            <p class="text-xs text-zinc-500">Calibrated to Indian cardiometabolic &amp; micronutrient optimal thresholds (not just Western lab cutoffs).</p>
+          </div>
+          <div id="biomarker-filters" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div id="biomarker-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: RX TITRATION, COLD-CHAIN & SIDE-EFFECT TRIAGE         -->
+    <!-- ============================================================ -->
+    <section id="tab-rx" class="tab-panel hidden space-y-6">
+      <!-- NMC-Registered Doctor Sign-Off Header -->
+      <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-sage text-forest flex items-center justify-center font-display font-bold text-lg shrink-0 border border-sage-mid">
+            AD
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display text-lg font-semibold text-charcoal">Dr. Ananya Deshmukh, MD DM (Endocrinology)</h2>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                NMC Verified • Reg #MH-84921
+              </span>
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">
+              Active e-Rx: <strong class="text-charcoal">CDSCO-Approved Generic Semaglutide Pen (0.25mg → 1.0mg Titration)</strong> • Telemedicine Practice Guidelines 2020 Compliant
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-ivory border border-hairline rounded-xl px-4 py-2.5 text-xs shrink-0">
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-forest"></i>
+          <div>
+            <p class="text-zinc-500">Next Quarterly Home Phlebotomy</p>
+            <p class="font-semibold text-charcoal">14 Mar 2027 • 7:00 AM Fasting</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Stage Titration & Off-Ramp Timeline -->
+      <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">Clinical Dosing &amp; Off-Ramp Architecture</span>
+          <h3 class="font-display text-xl font-semibold text-charcoal mt-0.5">5-Stage Titration &amp; Longevity Timeline</h3>
+          <p class="text-xs text-zinc-500">Click any stage to inspect clinical goals, expected HbA1c/weight shifts, and muscle-retention checkpoints.</p>
+        </div>
+
+        <div id="titration-steps" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="titration-detail" class="bg-ivory border border-hairline rounded-xl p-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Split Grid: Cold-Chain Verification + Side-Effect Triage Co-Pilot -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: 2-8°C Cold-Chain Telemetry -->
+        <div class="lg:col-span-6 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">Anti-Counterfeit &amp; Potency Guarantee</span>
+              <h3 class="font-display text-lg font-semibold text-charcoal mt-0.5">2–8°C Cold-Chain Telemetry</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-sage text-forest text-xs font-mono font-semibold">KRX-IND-2609-441A</span>
+          </div>
+
+          <!-- Thermal Hop Timeline -->
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-ivory border border-hairline rounded-xl p-3">
+              <p class="text-[11px] text-zinc-500">CDSCO Hub</p>
+              <p class="font-display text-lg font-bold text-forest mt-0.5">4.2°C</p>
+              <p class="text-[10px] text-emerald-700 font-medium">Verified Lot</p>
+            </div>
+            <div class="bg-ivory border border-hairline rounded-xl p-3">
+              <p class="text-[11px] text-zinc-500">Reefer Transit</p>
+              <p class="font-display text-lg font-bold text-forest mt-0.5">4.8°C</p>
+              <p class="text-[10px] text-emerald-700 font-medium">IoT Logged</p>
+            </div>
+            <div class="bg-ivory border border-hairline rounded-xl p-3">
+              <p class="text-[11px] text-zinc-500">Doorstep Pack</p>
+              <p class="font-display text-lg font-bold text-forest mt-0.5">5.1°C</p>
+              <p class="text-[10px] text-emerald-700 font-medium">PCM Gel Seal</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <div class="text-xs text-zinc-600">
+              <p class="font-semibold text-charcoal">Thermal Integrity: 100% Within Spec</p>
+              <p class="text-[11px] text-zinc-500">Peptide potency degrades above 8°C. Every KayaRx pen ships with a tamper-evident QR thermal tag.</p>
+            </div>
+            <button id="verify-seal-btn" onclick="verifyThermalSeal()" class="px-3.5 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-light transition-colors shrink-0 flex items-center gap-1.5">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+              <span>Verify Thermal Seal</span>
+            </button>
+          </div>
+
+          <div id="thermal-verified-msg" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+            <span><strong>Seal Authenticated:</strong> Batch KRX-IND-2609-441A confirmed genuine (Zero excursions &gt; 8°C across 18.4 hrs transit).</span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Side-Effect Triage Co-Pilot -->
+        <div class="lg:col-span-6 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">24/7 Clinical Triage</span>
+            <h3 class="font-display text-lg font-semibold text-charcoal mt-0.5">Side-Effect Triage Co-Pilot</h3>
+            <p class="text-xs text-zinc-500">Select a common titration symptom to see KayaRx's immediate protocol &amp; doctor escalation triggers.</p>
+          </div>
+
+          <div id="symptom-buttons" class="grid grid-cols-2 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="symptom-protocol" class="bg-ivory border border-hairline rounded-xl p-4 text-xs space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: RASOI (INDIAN KITCHEN) & MUSCLE PRESERVATION CO-PILOT -->
+    <!-- ============================================================ -->
+    <section id="tab-rasoi" class="tab-panel hidden space-y-6">
+      <!-- Daily Protein Floor Progress Bar -->
+      <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">Daily Anti-Sarcopenia Floor</span>
+            <h2 class="font-display text-xl font-semibold text-charcoal mt-0.5">Indian Kitchen Protein &amp; Calorie Tracker</h2>
+            <p class="text-xs text-zinc-500">Check off today's meals below to see live progress toward your muscle-preservation protein target.</p>
+          </div>
+          <!-- Diet Customizer Pills -->
+          <div class="inline-flex p-1 bg-ivory border border-hairline rounded-xl self-start">
+            <button onclick="setDietMode('veg')" id="diet-veg" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Vegetarian</button>
+            <button onclick="setDietMode('egg')" id="diet-egg" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Eggetarian</button>
+            <button onclick="setDietMode('nonveg')" id="diet-nonveg" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Non-Veg</button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="bg-ivory border border-hairline rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+            <span class="text-forest">Protein Logged: <span id="protein-logged-val">0g</span> / <span id="protein-target-val">108g</span></span>
+            <span class="text-zinc-600">Calories: <span id="kcal-logged-val">0</span> / <span id="kcal-target-val">1,680</span> kcal</span>
+          </div>
+          <div class="w-full h-3 bg-hairline rounded-full overflow-hidden">
+            <div id="protein-progress-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Checkable Meal Cards -->
+        <div id="meal-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Split Grid: WhatsApp Cook Voice-Note Simulator + 3x/Week Hypertrophy Tracker -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: WhatsApp Household Cook ("Didi / Bhaiya") Voice-Note Simulator -->
+        <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                Unique India Behavioral Wedge
+              </span>
+              <h3 class="font-display text-lg font-semibold text-charcoal mt-1.5">WhatsApp Household Cook ("Didi / Bhaiya") Co-Pilot</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">
+                Calorie apps fail in India because household cooks—not the user—prepare family meals. KayaRx sends a 7:30 AM regional voice note directly to your cook.
+              </p>
+            </div>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="flex flex-wrap gap-1.5" id="cook-lang-buttons">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Realistic WhatsApp Message Card -->
+          <div class="rounded-2xl bg-[#ECE5DD] p-4 border border-hairline">
+            <div class="bg-[#DCF8C6] rounded-xl rounded-tl-none p-4 shadow-sm max-w-xl space-y-3">
+              <div class="flex items-center justify-between text-[11px] text-emerald-900/70 font-medium">
+                <span>KayaRx Rasoi Bot → Sunita Didi (Cook)</span>
+                <span>7:30 AM ✓✓</span>
+              </div>
+
+              <!-- Interactive Voice Note Player -->
+              <div class="bg-white/80 rounded-xl p-3 flex items-center gap-3">
+                <button id="play-voice-btn" onclick="toggleVoiceNote()" class="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center shrink-0 hover:bg-forest-light transition-colors">
+                  <i data-lucide="play" class="w-4 h-4 ml-0.5"></i>
+                </button>
+                <div class="flex-1 space-y-1.5">
+                  <div id="voice-waveform" class="flex items-center gap-1 h-6">
+                    <!-- 24 waveform bars generated by JS -->
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-zinc-500 font-mono">
+                    <span id="voice-timer">0:00 / 0:18</span>
+                    <span>Vernacular Audio Note</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transcript -->
+              <div id="cook-transcript" class="text-xs sm:text-sm text-zinc-800 leading-relaxed bg-white/60 rounded-lg p-3 transition-colors">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3x/Week Minimum Effective Hypertrophy Tracker -->
+        <div class="lg:col-span-5 bg-white border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">Resting Metabolic Rate Protection</span>
+              <h3 class="font-display text-lg font-semibold text-charcoal mt-0.5">3x/Week Minimum Effective Hypertrophy</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Just 3 focused 35-minute progressive-overload sessions + 8,000 steps/day signal the body to retain skeletal muscle during caloric deficit.</p>
+            </div>
+
+            <div id="workout-list" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="bg-sage/70 border border-sage-mid rounded-xl p-3.5 text-xs text-forest">
+            <strong>Clinical Why:</strong> Preserving 1 kg of skeletal muscle protects ~13–15 kcal/day of basal burn and prevents the post-GLP-1 weight rebound seen in unsupervised users.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 5: BVP INVESTOR VIEW — INTERACTIVE UNIT ECONOMICS        -->
+    <!-- ============================================================ -->
+    <section id="tab-vc" class="tab-panel hidden space-y-6">
+      <!-- Investor Header -->
+      <div class="bg-forest text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-sage">
+            BVP Associate Application • Interactive Investor Model
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold mt-1.5">Why KayaRx is a Venture-Scale Business (Not a Discount Pharmacy)</h2>
+          <p class="text-xs sm:text-sm text-white/80 mt-1 max-w-3xl">
+            Drag any slider below to stress-test unit economics, contribution margins, and 12-month CAC payback under post-March 2026 Indian generic semaglutide pricing.
+          </p>
+        </div>
+        <button onclick="resetVcModel()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors self-start md:self-center shrink-0 flex items-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset to Base Case</span>
+        </button>
+      </div>
+
+      <!-- Main Model Grid: Sliders (Left) + Live KPIs & Payback Curve (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: 5 Sensitivity Sliders + Fixed Cost Breakdown -->
+        <div class="lg:col-span-5 bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-5">
+          <h3 class="font-display text-lg font-semibold text-charcoal">Interactive Assumptions</h3>
+
+          <div class="space-y-4">
+            <!-- Slider 1: Membership Price -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-zinc-700">1. Monthly Active Membership</span>
+                <span id="val-price" class="text-forest font-mono">₹3,999</span>
+              </div>
+              <input id="slider-price" type="range" min="2999" max="5999" step="100" value="3999" oninput="updateVcModel()" />
+            </div>
+
+            <!-- Slider 2: Generic COGS -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-zinc-700">2. Generic Semaglutide Pen COGS</span>
+                <span id="val-cogs" class="text-forest font-mono">₹1,650</span>
+              </div>
+              <input id="slider-cogs" type="range" min="1200" max="3000" step="50" value="1650" oninput="updateVcModel()" />
+            </div>
+
+            <!-- Slider 3: Supplement & Lab Attach -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-zinc-700">3. Supplement &amp; Lab Attach ARPU (45% GM)</span>
+                <span id="val-attach" class="text-forest font-mono">₹450</span>
+              </div>
+              <input id="slider-attach" type="range" min="0" max="1500" step="50" value="450" oninput="updateVcModel()" />
+            </div>
+
+            <!-- Slider 4: Monthly Churn -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-zinc-700">4. Blended Monthly Churn Rate</span>
+                <span id="val-churn" class="text-forest font-mono">6.5%</span>
+              </div>
+              <input id="slider-churn" type="range" min="3.5" max="15.0" step="0.5" value="6.5" oninput="updateVcModel()" />
+            </div>
+
+            <!-- Slider 5: Blended CAC -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-zinc-700">5. Blended Customer Acquisition Cost (CAC)</span>
+                <span id="val-cac" class="text-forest font-mono">₹6,000</span>
+              </div>
+              <input id="slider-cac" type="range" min="3000" max="12000" step="250" value="6000" oninput="updateVcModel()" />
+            </div>
+          </div>
+
+          <!-- Transparent Per-Member Fixed Service Cost Breakdown -->
+          <div class="bg-ivory border border-hairline rounded-xl p-4 space-y-2 text-xs">
+            <p class="font-semibold text-charcoal">Fixed Monthly Clinical &amp; Ops Cost (₹1,170 / member)</p>
+            <div class="grid grid-cols-2 gap-y-1.5 text-zinc-600">
+              <span>Amortized Quarterly Labs:</span><span class="text-right font-mono text-charcoal">₹450</span>
+              <span>Tele-Endo &amp; Care Coach:</span><span class="text-right font-mono text-charcoal">₹350</span>
+              <span>2–8°C Cold-Chain Logistics:</span><span class="text-right font-mono text-charcoal">₹250</span>
+              <span>Payment / Cloud / AI Tech:</span><span class="text-right font-mono text-charcoal">₹120</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 6 Live Metric Cards + 12-Month Payback Chart -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 6 Live Auto-Calculating VC Metric Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <div class="bg-white border border-hairline rounded-2xl p-4">
+              <p class="text-[11px] text-zinc-500 font-medium">Total Monthly ARPU</p>
+              <p id="kpi-arpu" class="font-display text-2xl font-bold text-charcoal mt-1">₹4,449</p>
+              <p class="text-[10px] text-zinc-400 mt-0.5">Membership + Attach</p>
+            </div>
+            <div class="bg-white border border-hairline rounded-2xl p-4">
+              <p class="text-[11px] text-zinc-500 font-medium">Monthly Contribution</p>
+              <p id="kpi-cm" class="font-display text-2xl font-bold text-forest mt-1">₹1,382</p>
+              <p id="kpi-cm-pct" class="text-[11px] font-semibold text-emerald-700 mt-0.5">31.1% Margin</p>
+            </div>
+            <div class="bg-white border border-hairline rounded-2xl p-4">
+              <p class="text-[11px] text-zinc-500 font-medium">Implied Active Tenure</p>
+              <p id="kpi-tenure" class="font-display text-2xl font-bold text-charcoal mt-1">15.4 mo</p>
+              <p class="text-[10px] text-zinc-400 mt-0.5">1 / Monthly Churn</p>
+            </div>
+            <div class="bg-white border border-hairline rounded-2xl p-4">
+              <p class="text-[11px] text-zinc-500 font-medium">Active Phase LTV</p>
+              <p id="kpi-ltv" class="font-display text-2xl font-bold text-charcoal mt-1">₹21,254</p>
+              <p id="kpi-offramp-ltv" class="text-[10px] text-forest font-medium mt-0.5">+₹5,800 Off-Ramp Boost</p>
+            </div>
+            <div id="card-ltv-cac" class="bg-white border border-hairline rounded-2xl p-4">
+              <p class="text-[11px] text-zinc-500 font-medium">LTV : CAC Ratio</p>
+              <p id="kpi-ltv-cac" class="font-display text-2xl font-bold text-emerald-700 mt-1">3.5x</p>
+              <p class="text-[10px] text-zinc-400 mt-0.5">Target ≥ 3.0x</p>
+            </div>
+            <div class="bg-white border border-hairline rounded-2xl p-4">
+              <p class="text-[11px] text-zinc-500 font-medium">CAC Payback Period</p>
+              <p id="kpi-payback" class="font-display text-2xl font-bold text-forest mt-1">4.3 mo</p>
+              <p class="text-[10px] text-zinc-400 mt-0.5">Cohort Breakeven</p>
+            </div>
+          </div>
+
+          <!-- Live Chart.js 12-Month Cumulative Contribution vs CAC Curve -->
+          <div class="bg-white border border-hairline rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="font-display text-base font-semibold text-charcoal">12-Month Cumulative Contribution vs. CAC</h4>
+                <p class="text-[11px] text-zinc-500">Dynamic cohort payback curve factoring in monthly retention decay.</p>
+              </div>
+              <span id="breakeven-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sage text-forest">
+                Breakeven: Month 5
+              </span>
+            </div>
+            <div class="relative h-56 w-full">
+              <canvas id="vcPaybackChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Strategy Cards Below the Model -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-2.5">
+          <div class="flex items-center gap-2 text-forest">
+            <i data-lucide="repeat" class="w-5 h-5"></i>
+            <h3 class="font-display text-lg font-semibold">The Off-Ramp Retention Bridge (Solving GLP-1 Churn)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            Pure-play GLP-1 clinics suffer steep drop-off once patients hit target weight. KayaRx steps graduating members down from <strong>₹3,999/mo active therapy</strong> to <strong>₹1,299/mo "Kaya Longevity"</strong> (quarterly biomarker panels, clean-label protein/micronutrient refills, and AI kitchen coaching)—extending LTV well beyond the drug window.
+          </p>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6 space-y-2.5">
+          <div class="flex items-center gap-2 text-forest">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <h3 class="font-display text-lg font-semibold">Regulatory &amp; Compliance Guardrails</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            Built strictly around India's <strong>Telemedicine Practice Guidelines 2020</strong>: mandatory NMC-registered specialist e-Rx, CDSCO-approved Indian generics only, zero unverified OTC dispensing, automated contraindication blocking, and ABDM-ready longitudinal health record architecture.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-zinc-400 text-center pb-4">
+        Illustrative unit economics assuming post-March 2026 Indian generic semaglutide pricing and structured clinic margins. Built as an interactive product &amp; thesis artefact.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // ==================== 1. PERSONA & CLINICAL DATA MODEL ====================
+    const PERSONAS = {
+      rohan: {
+        id: 'rohan',
+        name: 'Rohan Kulkarni',
+        age: 36,
+        city: 'Bengaluru',
+        role: 'Staff Engineer',
+        diet: 'veg',
+        dietLabel: 'North/West Indian Vegetarian',
+        bmi: 29.6,
+        weight: 88,
+        height: 172,
+        hba1c: 6.4,
+        hba1cTarget: 5.5,
+        hba1cLabel: 'Pre-diabetic',
+        metabolicAge: 44,
+        proteinBaseline: 44,
+        proteinTarget: 108,
+        kcalTarget: 1680,
+        leanMass: 54.2,
+        visceralFat: 15,
+        sarcopeniaScore: 78,
+        sarcopeniaLabel: 'HIGH',
+        readinessScore: 92,
+        summary: 'High visceral adiposity with severe vegetarian protein deficit. Prime candidate for titrated GLP-1 + hypertrophy floor.',
+        trajectory: {
+          weeks: ['Wk 0', 'Wk 4', 'Wk 8', 'Wk 12', 'Wk 16', 'Wk 20', 'Wk 24'],
+          weightKaya: [88.0, 86.2, 83.9, 81.4, 79.1, 77.2, 75.8],
+          weightUnsup: [88.0, 85.4, 82.1, 79.5, 77.8, 78.9, 81.2],
+          muscleKaya: [54.2, 54.0, 53.8, 53.6, 53.5, 53.4, 53.4],
+          muscleUnsup: [54.2, 53.1, 51.8, 50.4, 49.3, 49.0, 48.8],
+        },
+        biomarkers: [
+          { name: 'HbA1c', cat: 'glycemic', val: '6.4%', range: '< 5.7%', pct: 76, status: 'Action Needed', note: 'Pre-diabetic range; target <5.6% within 24 weeks.' },
+          { name: 'Fasting Insulin', cat: 'glycemic', val: '18.4 µIU/mL', range: '2.6 – 10.0', pct: 86, status: 'Action Needed', note: 'Elevated HOMA-IR indicating early insulin resistance.' },
+          { name: 'Triglycerides', cat: 'lipids', val: '208 mg/dL', range: '< 150 mg/dL', pct: 80, status: 'Action Needed', note: 'Driven by refined carb load; responds rapidly to GLP-1.' },
+          { name: 'HDL Cholesterol', cat: 'lipids', val: '37 mg/dL', range: '> 45 mg/dL', pct: 25, status: 'Borderline', note: 'Low protective HDL; resistance training + omega-3 advised.' },
+          { name: 'Vitamin D (25-OH)', cat: 'micro', val: '16 ng/mL', range: '30 – 80 ng/mL', pct: 18, status: 'Action Needed', note: 'Deficient; impairs muscle protein synthesis & mood.' },
+          { name: 'Vitamin B12', cat: 'micro', val: '210 pg/mL', range: '400 – 900', pct: 22, status: 'Borderline', note: 'Common in Indian vegetarians; methylcobalamin added.' },
+        ],
+      },
+      priya: {
+        id: 'priya',
+        name: 'Priya Nair',
+        age: 33,
+        city: 'Mumbai',
+        role: 'Brand Lead',
+        diet: 'egg',
+        dietLabel: 'South/West Indian Eggetarian',
+        bmi: 27.8,
+        weight: 72,
+        height: 161,
+        hba1c: 5.9,
+        hba1cTarget: 5.3,
+        hba1cLabel: 'PCOS Insulin Resistance',
+        metabolicAge: 39,
+        proteinBaseline: 38,
+        proteinTarget: 88,
+        kcalTarget: 1450,
+        leanMass: 41.5,
+        visceralFat: 11,
+        sarcopeniaScore: 68,
+        sarcopeniaLabel: 'MODERATE-HIGH',
+        readinessScore: 89,
+        summary: 'PCOS-linked hyperinsulinemia + low ferritin & Vitamin D. Requires gentle titration and iron/protein fortification.',
+        trajectory: {
+          weeks: ['Wk 0', 'Wk 4', 'Wk 8', 'Wk 12', 'Wk 16', 'Wk 20', 'Wk 24'],
+          weightKaya: [72.0, 70.6, 68.9, 67.1, 65.4, 64.0, 62.8],
+          weightUnsup: [72.0, 69.8, 67.4, 65.8, 65.2, 66.4, 68.1],
+          muscleKaya: [41.5, 41.4, 41.2, 41.1, 41.0, 41.0, 40.9],
+          muscleUnsup: [41.5, 40.6, 39.5, 38.4, 37.6, 37.4, 37.2],
+        },
+        biomarkers: [
+          { name: 'HbA1c', cat: 'glycemic', val: '5.9%', range: '< 5.7%', pct: 64, status: 'Borderline', note: 'Borderline glycemic drift linked to PCOS.' },
+          { name: 'Fasting Insulin', cat: 'glycemic', val: '16.8 µIU/mL', range: '2.6 – 10.0', pct: 80, status: 'Action Needed', note: 'Core driver of PCOS metabolic weight gain.' },
+          { name: 'TSH (Thyroid)', cat: 'hormonal', val: '4.8 mIU/L', range: '0.5 – 3.5', pct: 74, status: 'Borderline', note: 'Subclinical hypothyroid trend; monitor quarterly.' },
+          { name: 'Triglycerides', cat: 'lipids', val: '162 mg/dL', range: '< 150 mg/dL', pct: 62, status: 'Borderline', note: 'Mild elevation; improves with insulin sensitization.' },
+          { name: 'Vitamin D (25-OH)', cat: 'micro', val: '13 ng/mL', range: '30 – 80 ng/mL', pct: 14, status: 'Action Needed', note: 'Severe deficiency; 60,000 IU weekly loading advised.' },
+          { name: 'Serum Ferritin', cat: 'micro', val: '18 ng/mL', range: '40 – 150', pct: 16, status: 'Action Needed', note: 'Low iron stores driving fatigue; chelated iron added.' },
+        ],
+      },
+      vikram: {
+        id: 'vikram',
+        name: 'Vikram Mehta',
+        age: 44,
+        city: 'Pune',
+        role: 'SME Founder',
+        diet: 'nonveg',
+        dietLabel: 'Mixed Indian (Veg Weekdays)',
+        bmi: 31.4,
+        weight: 96,
+        height: 175,
+        hba1c: 7.2,
+        hba1cTarget: 5.9,
+        hba1cLabel: 'Early T2D',
+        metabolicAge: 53,
+        proteinBaseline: 52,
+        proteinTarget: 118,
+        kcalTarget: 1850,
+        leanMass: 58.0,
+        visceralFat: 17,
+        sarcopeniaScore: 82,
+        sarcopeniaLabel: 'HIGH',
+        readinessScore: 95,
+        summary: 'Early T2D with elevated ApoB & prior crash-diet rebound. High cardiovascular upside from structured GLP-1 + strength protocol.',
+        trajectory: {
+          weeks: ['Wk 0', 'Wk 4', 'Wk 8', 'Wk 12', 'Wk 16', 'Wk 20', 'Wk 24'],
+          weightKaya: [96.0, 93.8, 91.0, 88.2, 85.6, 83.4, 81.5],
+          weightUnsup: [96.0, 92.9, 89.2, 86.4, 84.9, 86.5, 89.4],
+          muscleKaya: [58.0, 57.8, 57.5, 57.3, 57.2, 57.1, 57.0],
+          muscleUnsup: [58.0, 56.6, 55.1, 53.5, 52.1, 51.8, 51.5],
+        },
+        biomarkers: [
+          { name: 'HbA1c', cat: 'glycemic', val: '7.2%', range: '< 5.7%', pct: 90, status: 'Action Needed', note: 'Early T2D threshold; high clinical benefit from semaglutide.' },
+          { name: 'Fasting Insulin', cat: 'glycemic', val: '22.1 µIU/mL', range: '2.6 – 10.0', pct: 92, status: 'Action Needed', note: 'Severe insulin resistance; hepatic fat reduction priority.' },
+          { name: 'ApoB', cat: 'lipids', val: '128 mg/dL', range: '< 90 mg/dL', pct: 84, status: 'Action Needed', note: 'Elevated atherogenic particle count; cardiometabolic risk.' },
+          { name: 'LDL Cholesterol', cat: 'lipids', val: '164 mg/dL', range: '< 100 mg/dL', pct: 82, status: 'Action Needed', note: 'Endocrinologist to evaluate adjunct statin if persistent.' },
+          { name: 'Vitamin D (25-OH)', cat: 'micro', val: '21 ng/mL', range: '30 – 80 ng/mL', pct: 28, status: 'Borderline', note: 'Insufficient; daily D3 + K2 supplementation.' },
+          { name: 'Testosterone (Total)', cat: 'hormonal', val: '310 ng/dL', range: '350 – 850', pct: 26, status: 'Borderline', note: 'Suppressed by visceral fat; rebounds with fat loss + lifting.' },
+        ],
+      },
+    };
+
+    const CONTRAINDICATIONS = [
+      { id: 'mtc', label: 'Personal / Family History of Medullary Thyroid Carcinoma (MTC) or MEN2', sub: 'Absolute FDA / CDSCO boxed-warning exclusion' },
+      { id: 'pancreatitis', label: 'History of Acute or Chronic Pancreatitis', sub: 'Requires specialist clearance before incretin therapy' },
+      { id: 'pregnancy', label: 'Current Pregnancy, Breastfeeding, or Trying to Conceive (<2 mo)', sub: 'Discontinue GLP-1 at least 2 months prior to conception' },
+      { id: 'gastroparesis', label: 'Severe Gastroparesis or Active GI Motility Disorder', sub: 'GLP-1 delays gastric emptying; risk of severe obstruction' },
+    ];
+
+    const TITRATION_STAGES = [
+      {
+        label: 'Mo 1', dose: '0.25 mg', title: 'Induction & GI Adaptation',
+        goal: 'Sub-therapeutic acclimation to minimize nausea while establishing the 1.4g/kg protein floor.',
+        shift: 'Weight: -1.5 to -2.5 kg • Appetite noise drops 40%',
+        lab: 'Baseline 42-biomarker panel + DEXA / BCA baseline',
+        muscle: 'Onboard 3x/wk hypertrophy form & Rasoi cook voice notes',
+      },
+      {
+        label: 'Mo 2', dose: '0.50 mg', title: 'Metabolic Adaptation',
+        goal: 'First therapeutic glycemic & appetite control tier; monitor hydration and electrolytes.',
+        shift: 'Weight: -4 to -5 kg cumulative • Fasting glucose stabilizes',
+        lab: 'Mid-point symptom & side-effect check with Endocrinologist',
+        muscle: 'Progressive overload check; ensure zero missed protein days',
+      },
+      {
+        label: 'Mo 3–5', dose: '1.00 mg', title: 'Therapeutic Fat-Loss Window',
+        goal: 'Peak visceral fat & HbA1c reduction while fiercely protecting lean skeletal mass.',
+        shift: 'Weight: -9 to -12 kg cumulative • HbA1c -0.8% to -1.2%',
+        lab: 'Month 3 Quarterly Home Phlebotomy (HbA1c, Lipids, B12, Vit D)',
+        muscle: 'Lean mass retention audit (Target: ≥94% preserved)',
+      },
+      {
+        label: 'Mo 6–8', dose: '0.5–1.0 mg', title: 'Stabilization & Set-Point Reset',
+        goal: 'Consolidate new metabolic set-point, normalize resting metabolic rate, and lock in habits.',
+        shift: 'Weight: -12 to -15% body weight • Visceral fat normalized',
+        lab: 'Month 6 Comprehensive Biomarker Panel + Endo Review',
+        muscle: 'Strength benchmarks up 15–20% from baseline',
+      },
+      {
+        label: 'Mo 9+', dose: 'Off-Ramp', title: 'Kaya Longevity (₹1,299/mo)',
+        goal: 'Structured dose taper off GLP-1 into low-cost longevity membership to prevent rebound.',
+        shift: 'Weight maintained within ±1.5 kg • Durable insulin sensitivity',
+        lab: 'Quarterly preventive biomarkers + micronutrient refills',
+        muscle: 'Ongoing Rasoi AI + strength tracking (High LTV retention)',
+      },
+    ];
+
+    const SYMPTOMS = {
+      nausea: {
+        label: 'Mild Nausea',
+        immediate: 'Switch to smaller, room-temperature meals (moong dal khichdi, curd rice). Sip ginger-jeera water; avoid fried tadka for 24 hrs.',
+        supplement: 'Add 1 sachet low-sugar ORS / electrolyte + 500mg ginger extract before meals.',
+        escalate: 'Auto-escalates to Dr. Deshmukh if persistent vomiting >24 hrs or inability to keep fluids down.',
+      },
+      fatigue: {
+        label: 'Afternoon Fatigue',
+        immediate: 'Usually caused by sudden sodium/water drop or under-eating protein. Add 1 pinch pink salt + lemon water + 25g whey/paneer.',
+        supplement: 'Check Vitamin B12 & Ferritin status; verify 1,400+ kcal floor is being met.',
+        escalate: 'Auto-escalates if accompanied by dizziness, palpitations, or fasting glucose <70 mg/dL.',
+      },
+      constipation: {
+        label: 'Constipation',
+        immediate: 'GLP-1 slows gut motility. Increase water to 3.0L/day and add 1 bowl warm palak/lauki sabzi + soaked chia seeds.',
+        supplement: 'Add 1 tsp Isabgol (psyllium husk) in warm water at bedtime + 200mg Magnesium Glycinate.',
+        escalate: 'Auto-escalates if >4 days without bowel movement or severe abdominal cramping.',
+      },
+      appetite: {
+        label: 'Zero Appetite / Missed Protein',
+        immediate: 'Prioritize liquid/soft protein first before carbs: 1 scoop whey isolate in cold milk/water (27g) or Greek yogurt bowl.',
+        supplement: 'Do NOT skip protein to save calories—muscle catabolism accelerates below 0.8g/kg.',
+        escalate: 'Endocrinologist holds dose escalation at current tier for 2 extra weeks until intake normalizes.',
+      },
+    };
+
+    const MEAL_PLANS = {
+      veg: [
+        { id: 'm1', slot: 'Breakfast', name: '2 Moong Dal Chillas + 80g Low-Fat Paneer Stuffing', portion: '2 medium chillas + mint chutney', protein: 28, kcal: 390 },
+        { id: 'm2', slot: 'Lunch', name: '1.5 Katori Soya-Matar Sabzi + 1 Jowar Roti + Curd', portion: '1.5 katori sabzi + 150g curd', protein: 30, kcal: 460 },
+        { id: 'm3', slot: 'Evening', name: '1 Scoop Unflavoured Whey / Yeast Protein + Roasted Chana', portion: '1 scoop in water + 30g chana', protein: 28, kcal: 240 },
+        { id: 'm4', slot: 'Dinner', name: '100g Tofu / Paneer Bhurji + 1 Katori Thick Dal + Salad', portion: 'Light oil (1 tsp), no rice', protein: 26, kcal: 420 },
+      ],
+      egg: [
+        { id: 'm1', slot: 'Breakfast', name: '3 Egg Whites + 1 Whole Egg Bhurji + 1 Multigrain Toast', portion: '4 eggs total + veggies', protein: 26, kcal: 340 },
+        { id: 'm2', slot: 'Lunch', name: '1 Katori Rajma/Chole + 100g Curd + Cucumber Salad', portion: '1 katori + 1 phulka', protein: 22, kcal: 440 },
+        { id: 'm3', slot: 'Evening', name: '1 Scoop Whey Isolate Shake + 10 Almonds', portion: '1 scoop in cold water', protein: 27, kcal: 210 },
+        { id: 'm4', slot: 'Dinner', name: '2 Boiled Eggs + 80g Grilled Paneer Tikka + Stir-fry Veggies', portion: 'High-protein light dinner', protein: 28, kcal: 410 },
+      ],
+      nonveg: [
+        { id: 'm1', slot: 'Breakfast', name: '3-Egg Masala Omelette + 100g Greek Yogurt / Hung Curd', portion: '3 eggs + 1 bowl curd', protein: 29, kcal: 380 },
+        { id: 'm2', slot: 'Lunch', name: '150g Grilled Chicken / Fish Curry + 1 Jowar Roti + Salad', portion: 'Minimal oil homestyle gravy', protein: 38, kcal: 490 },
+        { id: 'm3', slot: 'Evening', name: '1 Scoop Whey Isolate + Black Coffee / Chaas', portion: 'Post-workout recovery', protein: 26, kcal: 150 },
+        { id: 'm4', slot: 'Dinner', name: '120g Tandoori Chicken / Soya-Paneer Bowl + Sautéed Beans', portion: 'Low-carb, high-satiety', protein: 32, kcal: 390 },
+      ],
+    };
+
+    const COOK_NOTES = {
+      hinglish: {
+        label: 'Hinglish',
+        text: '"Namaste Didi! Aaj Rohan bhaiya ke liye lunch mein sabzi mein sirf 2 chammach tel dalna. Tadka lagane se pehle unke liye 100g paneer aur gaadhi moong dal alag nikaal dena. Raat ke liye kala chana bhigo kar rakhna. Dhanyavaad!"',
+      },
+      hindi: {
+        label: 'हिंदी (Hindi)',
+        text: '"नमस्ते दीदी! आज लंच की सब्ज़ी में केवल 2 चम्मच तेल डालना। तड़का लगाने से पहले 100 ग्राम पनीर और गाढ़ी मूंग दाल अलग निकाल देना। रात के लिए काला चना भिगोकर रख देना। धन्यवाद!"',
+      },
+      marathi: {
+        label: 'मराठी (Marathi)',
+        text: '"नमस्कार ताई! आज दुपारच्या भाजीमध्ये फक्त 2 चमचे तेल वापरा. फोडणी देण्याआधी 100 ग्रॅम पनीर आणि घट्ट मुगाची डाळ वेगळी काढून ठेवा. रात्रीसाठी काळे चणे भिजत घाला. धन्यवाद!"',
+      },
+      tamil: {
+        label: 'தமிழ் (Tamil)',
+        text: '"வணக்கம் அக்கா! இன்று மதிய சமையலில் 2 ஸ்பூன் எண்ணெய் மட்டும் பயன்படுத்துங்கள். தாளிப்பதற்கு முன் 100 கிராம் பன்னீர் மற்றும் கெட்டிப் பருப்பு தனியாக எடுத்து வையுங்கள். நன்றி!"',
+      },
+    };
+
+    const WORKOUTS = [
+      { id: 'w1', day: 'Mon • Push (35 min)', detail: 'Incline DB Press, Overhead Press, Pushups, Tricep Extensions' },
+      { id: 'w2', day: 'Wed • Pull (35 min)', detail: 'Lat Pulldowns / Assisted Pullups, DB Rows, Face Pulls, Bicep Curls' },
+      { id: 'w3', day: 'Fri • Legs & Core (35 min)', detail: 'Goblet Squats, Romanian Deadlifts, Lunges, Plank Holds' },
+      { id: 'w4', day: 'Daily • NEAT Target', detail: '8,000+ steps/day (20-min post-dinner walk to blunt glucose spike)' },
+    ];
+
+    // ==================== 2. APPLICATION STATE ====================
+    const state = {
+      activeTab: 'intake',
+      personaId: 'rohan',
+      contraindications: { mtc: false, pancreatitis: false, pregnancy: false, gastroparesis: false },
+      chartMode: 'weight',
+      biomarkerFilter: 'all',
+      titrationStage: 0,
+      thermalVerified: false,
+      activeSymptom: 'nausea',
+      dietMode: 'veg',
+      checkedMeals: { m1: true, m2: true, m3: false, m4: false },
+      cookLang: 'hinglish',
+      isPlayingVoice: false,
+      voiceInterval: null,
+      voiceSec: 0,
+      checkedWorkouts: { w1: true, w2: true, w3: false, w4: true },
+    };
+
+    let bodyCompChartInstance = null;
+    let vcPaybackChartInstance = null;
+
+    // ==================== 3. NAVIGATION & RENDERING ====================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+
+      // Toggle panels
+      document.querySelectorAll('.tab-panel').forEach((el) => el.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      // Style nav buttons
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-tab') === tabId;
+        if (isCurrent) {
+          btn.className = 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-forest border border-hairline shadow-sm';
+        } else {
+          btn.className = 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 text-zinc-600 hover:text-forest hover:bg-white/60';
+        }
+      });
+
+      const vcBtn = document.querySelector('.nav-tab-vc');
+      if (tabId === 'vc') {
+        vcBtn.classList.add('ring-2', 'ring-offset-2', 'ring-forest');
+      } else {
+        vcBtn.classList.remove('ring-2', 'ring-offset-2', 'ring-forest');
+      }
+
+      // Render charts safely after tab becomes visible
+      if (tabId === 'biomarkers') {
+        setTimeout(renderBodyCompChart, 30);
+      } else if (tabId === 'vc') {
+        setTimeout(updateVcModel, 30);
+      }
+
+      lucide.createIcons();
+    }
+
+    function selectPersona(id) {
+      state.personaId = id;
+      state.dietMode = PERSONAS[id].diet;
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHeaderPill();
+      renderTab1();
+      renderTab2();
+      renderTab3();
+      renderTab4();
+      lucide.createIcons();
+    }
+
+    function renderHeaderPill() {
+      const p = PERSONAS[state.personaId];
+      const pill = document.getElementById('active-patient-pill');
+      const initials = p.name.split(' ').map((n) => n[0]).join('');
+      pill.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center">${initials}</div>
+        <div class="text-xs leading-tight">
+          <div class="font-semibold text-charcoal">${p.name}, ${p.age} <span class="text-zinc-400 font-normal">• ${p.city}</span></div>
+          <div class="text-[11px] text-zinc-500">HbA1c <strong class="text-terracotta">${p.hba1c}%</strong> • Sarcopenia Risk: <strong class="text-forest">${p.sarcopeniaLabel}</strong></div>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 1 RENDERING ====================
+    function renderTab1() {
+      const p = PERSONAS[state.personaId];
+
+      // Persona Cards
+      const cardsEl = document.getElementById('persona-cards');
+      cardsEl.innerHTML = Object.values(PERSONAS).map((item) => {
+        const active = item.id === state.personaId;
+        return `
+          <button onclick="selectPersona('${item.id}')" class="text-left p-4 rounded-2xl border transition-all ${
+            active
+              ? 'bg-white border-forest ring-2 ring-forest/15 shadow-sm'
+              : 'bg-white/70 border-hairline hover:bg-white hover:border-zinc-300'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-semibold text-sm text-charcoal">${item.name}, ${item.age}</p>
+                <p class="text-xs text-zinc-500">${item.city} • ${item.role}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                active ? 'bg-forest text-white' : 'bg-ivory text-zinc-600 border border-hairline'
+              }">${active ? 'Active' : 'Select'}</span>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-2 pt-3 border-t border-hairline text-xs">
+              <div>
+                <p class="text-[10px] text-zinc-400">HbA1c</p>
+                <p class="font-semibold text-terracotta">${item.hba1c}%</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-zinc-400">Protein/d</p>
+                <p class="font-semibold text-charcoal">${item.proteinBaseline}g</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-zinc-400">BMI</p>
+                <p class="font-semibold text-charcoal">${item.bmi}</p>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Contraindications List
+      const listEl = document.getElementById('contraindication-list');
+      listEl.innerHTML = CONTRAINDICATIONS.map((c) => {
+        const checked = state.contraindications[c.id];
+        return `
+          <div class="py-3 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs sm:text-sm font-medium text-charcoal">${c.label}</p>
+              <p class="text-[11px] text-zinc-500">${c.sub}</p>
+            </div>
+            <button onclick="toggleContraindication('${c.id}')" role="switch" aria-checked="${checked}" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+              checked ? 'bg-terracotta' : 'bg-zinc-200'
+            }">
+              <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                checked ? 'translate-x-5' : 'translate-x-0'
+              }"></span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const hasRedFlag = Object.values(state.contraindications).some(Boolean);
+      const banner = document.getElementById('contraindication-banner');
+      banner.classList.toggle('hidden', !hasRedFlag);
+
+      // Readiness Output Card
+      const readinessEl = document.getElementById('intake-readiness-card');
+      const deficit = p.proteinTarget - p.proteinBaseline;
+      readinessEl.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">Instant Clinical Triage</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+            hasRedFlag ? 'bg-terracotta-light text-terracotta' : 'bg-emerald-50 text-emerald-800'
+          }">${hasRedFlag ? 'Non-GLP-1 Track' : 'GLP-1 Eligible'}</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-ivory border border-hairline rounded-xl p-3.5">
+            <p class="text-[11px] text-zinc-500">Metabolic Readiness</p>
+            <p class="font-display text-3xl font-bold text-forest mt-1">${hasRedFlag ? 'N/A' : p.readinessScore + '/100'}</p>
+            <p class="text-[10px] text-zinc-500 mt-0.5">${p.hba1cLabel}</p>
+          </div>
+          <div class="bg-terracotta-light border border-terracotta/25 rounded-xl p-3.5">
+            <p class="text-[11px] text-terracotta font-medium">Sarcopenia Risk Index</p>
+            <p class="font-display text-3xl font-bold text-terracotta mt-1">${p.sarcopeniaScore}/100</p>
+            <p class="text-[10px] text-terracotta/80 mt-0.5">-${deficit}g/day protein gap</p>
+          </div>
+        </div>
+
+        <div class="bg-sage/50 border border-sage-mid rounded-xl p-3.5 text-xs text-zinc-700 leading-relaxed">
+          <strong class="text-forest">Clinical Synthesis:</strong> ${p.summary}
+        </div>
+      `;
+    }
+
+    function toggleContraindication(id) {
+      state.contraindications[id] = !state.contraindications[id];
+      renderTab1();
+      lucide.createIcons();
+    }
+
+    function simulateLabUpload() {
+      const box = document.getElementById('lab-upload-progress');
+      const bar = document.getElementById('lab-upload-bar');
+      const status = document.getElementById('lab-upload-status');
+      const pct = document.getElementById('lab-upload-pct');
+
+      box.classList.remove('hidden');
+      const steps = [
+        { p: 25, text: 'Parsing 42 biomarkers from Lal PathLabs / 1mg PDF...' },
+        { p: 55, text: 'Computing HOMA-IR & Indian cardiometabolic thresholds...' },
+        { p: 82, text: 'Estimating Indian-diet protein deficit & sarcopenia risk...' },
+        { p: 100, text: 'Extraction complete — Clinical Triage & Biomarker OS updated.' },
+      ];
+
+      let idx = 0;
+      const runStep = () => {
+        if (idx >= steps.length) {
+          setTimeout(() => box.classList.add('hidden'), 1400);
+          return;
+        }
+        const s = steps[idx];
+        bar.style.width = s.p + '%';
+        pct.textContent = s.p + '%';
+        status.innerHTML = s.p === 100
+          ? `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> ${s.text}`
+          : `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> ${s.text}`;
+        lucide.createIcons();
+        idx++;
+        setTimeout(runStep, 320);
+      };
+      runStep();
+    }
+
+    // ==================== TAB 2 RENDERING ====================
+    function renderTab2() {
+      const p = PERSONAS[state.personaId];
+      const deficit = p.proteinTarget - p.proteinBaseline;
+
+      // Top 4 KPIs
+      document.getElementById('biomarker-kpis').innerHTML = `
+        <div class="bg-white border border-hairline rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-500 font-medium">Metabolic Age vs. Actual</p>
+          <p class="font-display text-2xl font-bold text-charcoal mt-1">${p.metabolicAge} yrs <span class="text-sm font-sans font-normal text-zinc-400">/ ${p.age} yrs</span></p>
+          <p class="text-[11px] text-terracotta font-medium mt-0.5">+${p.metabolicAge - p.age} yrs accelerated aging</p>
+        </div>
+        <div class="bg-white border border-hairline rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-500 font-medium">HbA1c &amp; 6-Mo Target</p>
+          <p class="font-display text-2xl font-bold text-terracotta mt-1">${p.hba1c}% <span class="text-sm font-sans font-normal text-forest">→ ${p.hba1cTarget}%</span></p>
+          <p class="text-[11px] text-zinc-500 mt-0.5">${p.hba1cLabel}</p>
+        </div>
+        <div class="bg-white border border-hairline rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-500 font-medium">Daily Protein Deficit</p>
+          <p class="font-display text-2xl font-bold text-charcoal mt-1">-${deficit}g<span class="text-sm font-sans font-normal text-zinc-400">/day</span></p>
+          <p class="text-[11px] text-forest font-medium mt-0.5">Baseline ${p.proteinBaseline}g vs ${p.proteinTarget}g floor</p>
+        </div>
+        <div class="bg-white border border-hairline rounded-2xl p-4">
+          <p class="text-[11px] text-zinc-500 font-medium">Visceral Fat &amp; Muscle Risk</p>
+          <p class="font-display text-2xl font-bold text-charcoal mt-1">${p.visceralFat}/20</p>
+          <p class="text-[11px] text-terracotta font-semibold mt-0.5">Sarcopenia: ${p.sarcopeniaLabel}</p>
+        </div>
+      `;
+
+      // Chart Toggle Styling
+      const wBtn = document.getElementById('btn-chart-weight');
+      const mBtn = document.getElementById('btn-chart-muscle');
+      wBtn.className = state.chartMode === 'weight'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-charcoal';
+      mBtn.className = state.chartMode === 'muscle'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-charcoal';
+
+      if (state.activeTab === 'biomarkers') {
+        renderBodyCompChart();
+      }
+
+      // Biomarker Filter Pills
+      const filters = [
+        { id: 'all', label: 'All' },
+        { id: 'glycemic', label: 'Glycemic' },
+        { id: 'lipids', label: 'Lipids & Heart' },
+        { id: 'micro', label: 'Micronutrients' },
+        { id: 'hormonal', label: 'Hormonal' },
+      ];
+      document.getElementById('biomarker-filters').innerHTML = filters.map((f) => `
+        <button onclick="setBiomarkerFilter('${f.id}')" class="px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+          state.biomarkerFilter === f.id
+            ? 'bg-forest text-white'
+            : 'bg-ivory text-zinc-600 border border-hairline hover:bg-sage/60'
+        }">${f.label}</button>
+      `).join('');
+
+      // Biomarker Cards
+      const visible = p.biomarkers.filter((b) => state.biomarkerFilter === 'all' || b.cat === state.biomarkerFilter);
+      const gridEl = document.getElementById('biomarker-grid');
+      if (visible.length === 0) {
+        gridEl.innerHTML = `<p class="text-xs text-zinc-500 col-span-2 py-4">No flagged markers in this category for ${p.name}.</p>`;
+      } else {
+        gridEl.innerHTML = visible.map((b) => {
+          const isAction = b.status === 'Action Needed';
+          const badgeClass = isAction
+            ? 'bg-terracotta-light text-terracotta border-terracotta/30'
+            : 'bg-amber-50 text-amber-800 border-amber-200';
+          const dotColor = isAction ? 'bg-terracotta' : 'bg-amber-500';
+          return `
+            <div class="bg-ivory/70 border border-hairline rounded-xl p-4 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-semibold text-sm text-charcoal">${b.name}</p>
+                  <p class="text-[11px] text-zinc-500">Indian Optimal: ${b.range}</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-display text-lg font-bold text-charcoal">${b.val}</p>
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeClass}">${b.status}</span>
+                </div>
+              </div>
+              <!-- Visual Range Bar -->
+              <div class="relative h-2 rounded-full bg-gradient-to-r from-amber-200 via-emerald-300 to-terracotta/60">
+                <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full ${dotColor} border-2 border-white shadow" style="left: ${b.pct}%"></span>
+              </div>
+              <p class="text-xs text-zinc-600">${b.note}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function setChartMode(mode) {
+      state.chartMode = mode;
+      renderTab2();
+    }
+
+    function setBiomarkerFilter(cat) {
+      state.biomarkerFilter = cat;
+      renderTab2();
+    }
+
+    function renderBodyCompChart() {
+      const ctx = document.getElementById('bodyCompChart');
+      if (!ctx) return;
+      const p = PERSONAS[state.personaId];
+      const isWeight = state.chartMode === 'weight';
+
+      if (bodyCompChartInstance) {
+        bodyCompChartInstance.destroy();
+      }
+
+      bodyCompChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: p.trajectory.weeks,
+          datasets: [
+            {
+              label: isWeight ? 'KayaRx Protocol — Body Weight (kg)' : 'KayaRx Protocol — Lean Muscle (kg)',
+              data: isWeight ? p.trajectory.weightKaya : p.trajectory.muscleKaya,
+              borderColor: '#12372A',
+              backgroundColor: 'rgba(18, 55, 42, 0.08)',
+              borderWidth: 3,
+              tension: 0.35,
+              fill: true,
+              pointRadius: 4,
+              pointBackgroundColor: '#12372A',
+            },
+            {
+              label: isWeight ? 'Unsupervised Generic — Body Weight (kg)' : 'Unsupervised Generic — Lean Muscle (kg)',
+              data: isWeight ? p.trajectory.weightUnsup : p.trajectory.muscleUnsup,
+              borderColor: '#C86446',
+              borderDash: [6, 5],
+              borderWidth: 2.5,
+              tension: 0.35,
+              fill: false,
+              pointRadius: 4,
+              pointBackgroundColor: '#C86446',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Plus Jakarta Sans', size: 12 } } },
+          },
+          scales: {
+            y: {
+              grid: { color: '#E7E5E0' },
+              ticks: { font: { family: 'Plus Jakarta Sans', size: 11 }, callback: (v) => v + ' kg' },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Plus Jakarta Sans', size: 11 } },
+            },
+          },
+        },
+      });
+    }
+
+    // ==================== TAB 3 RENDERING ====================
+    function renderTab3() {
+      // 5-Stage Titration Stepper
+      document.getElementById('titration-steps').innerHTML = TITRATION_STAGES.map((st, idx) => {
+        const active = idx === state.titrationStage;
+        return `
+          <button onclick="selectTitrationStage(${idx})" class="text-left p-3.5 rounded-xl border transition-all ${
+            active
+              ? 'bg-forest text-white border-forest shadow-sm'
+              : 'bg-ivory text-charcoal border-hairline hover:bg-sage/60'
+          }">
+            <div class="flex items-center justify-between text-[11px] ${active ? 'text-sage' : 'text-zinc-500'}">
+              <span>${st.label}</span>
+              <span class="font-mono font-semibold">${st.dose}</span>
+            </div>
+            <p class="font-semibold text-xs mt-1 leading-snug">${st.title}</p>
+          </button>
+        `;
+      }).join('');
+
+      const cur = TITRATION_STAGES[state.titrationStage];
+      document.getElementById('titration-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-hairline">
+          <h4 class="font-display text-base font-semibold text-forest">${cur.label} • ${cur.title} (${cur.dose})</h4>
+          <span class="text-xs font-medium text-zinc-600">${cur.shift}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div>
+            <p class="font-semibold text-charcoal mb-1">Clinical Objective</p>
+            <p class="text-zinc-600 leading-relaxed">${cur.goal}</p>
+          </div>
+          <div>
+            <p class="font-semibold text-charcoal mb-1">Lab &amp; Doctor Checkpoint</p>
+            <p class="text-zinc-600 leading-relaxed">${cur.lab}</p>
+          </div>
+          <div>
+            <p class="font-semibold text-charcoal mb-1">Muscle-Preservation Guardrail</p>
+            <p class="text-zinc-600 leading-relaxed">${cur.muscle}</p>
+          </div>
+        </div>
+      `;
+
+      // Symptom Triage Buttons
+      document.getElementById('symptom-buttons').innerHTML = Object.entries(SYMPTOMS).map(([key, s]) => {
+        const active = key === state.activeSymptom;
+        return `
+          <button onclick="selectSymptom('${key}')" class="px-3 py-2.5 rounded-xl text-xs font-semibold border text-left transition-all ${
+            active
+              ? 'bg-terracotta text-white border-terracotta shadow-sm'
+              : 'bg-ivory text-charcoal border-hairline hover:bg-terracotta-light'
+          }">${s.label}</button>
+        `;
+      }).join('');
+
+      const sym = SYMPTOMS[state.activeSymptom];
+      document.getElementById('symptom-protocol').innerHTML = `
+        <p><strong class="text-forest">1. Immediate Kitchen Protocol:</strong> ${sym.immediate}</p>
+        <p><strong class="text-forest">2. Electrolyte / Supplement Tweak:</strong> ${sym.supplement}</p>
+        <p class="pt-1 border-t border-hairline text-terracotta"><strong>3. Doctor Auto-Escalation Trigger:</strong> ${sym.escalate}</p>
+      `;
+    }
+
+    function selectTitrationStage(idx) {
+      state.titrationStage = idx;
+      renderTab3();
+    }
+
+    function selectSymptom(key) {
+      state.activeSymptom = key;
+      renderTab3();
+    }
+
+    function verifyThermalSeal() {
+      state.thermalVerified = true;
+      document.getElementById('thermal-verified-msg').classList.remove('hidden');
+      const btn = document.getElementById('verify-seal-btn');
+      btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Verified</span>`;
+      lucide.createIcons();
+    }
+
+    // ==================== TAB 4 RENDERING ====================
+    function renderTab4() {
+      const p = PERSONAS[state.personaId];
+
+      // Diet mode pills
+      ['veg', 'egg', 'nonveg'].forEach((d) => {
+        const btn = document.getElementById(`diet-${d}`);
+        btn.className = state.dietMode === d
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-charcoal';
+      });
+
+      const meals = MEAL_PLANS[state.dietMode];
+      let totalProt = 0;
+      let totalKcal = 0;
+
+      document.getElementById('meal-cards').innerHTML = meals.map((m) => {
+        const checked = !!state.checkedMeals[m.id];
+        if (checked) {
+          totalProt += m.protein;
+          totalKcal += m.kcal;
+        }
+        return `
+          <button onclick="toggleMeal('${m.id}')" class="text-left p-4 rounded-xl border transition-all flex flex-col justify-between gap-3 ${
+            checked
+              ? 'bg-sage/50 border-forest shadow-sm'
+              : 'bg-ivory/60 border-hairline hover:bg-white'
+          }">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-semibold">
+                <span class="text-forest uppercase tracking-wide">${m.slot}</span>
+                <span class="w-5 h-5 rounded-md flex items-center justify-center ${
+                  checked ? 'bg-forest text-white' : 'bg-white border border-zinc-300'
+                }">${checked ? '✓' : ''}</span>
+              </div>
+              <p class="font-semibold text-xs sm:text-sm text-charcoal mt-1.5 leading-snug">${m.name}</p>
+              <p class="text-[11px] text-zinc-500 mt-1">${m.portion}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-hairline/70 text-xs font-semibold">
+              <span class="text-forest">${m.protein}g protein</span>
+              <span class="text-zinc-500 font-normal">${m.kcal} kcal</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('protein-logged-val').textContent = `${totalProt}g`;
+      document.getElementById('protein-target-val').textContent = `${p.proteinTarget}g`;
+      document.getElementById('kcal-logged-val').textContent = totalKcal.toLocaleString('en-IN');
+      document.getElementById('kcal-target-val').textContent = p.kcalTarget.toLocaleString('en-IN');
+      const pct = Math.min(100, Math.round((totalProt / p.proteinTarget) * 100));
+      document.getElementById('protein-progress-bar').style.width = `${pct}%`;
+
+      // Cook Language Buttons
+      document.getElementById('cook-lang-buttons').innerHTML = Object.entries(COOK_NOTES).map(([k, v]) => `
+        <button onclick="setCookLang('${k}')" class="px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+          state.cookLang === k
+            ? 'bg-forest text-white'
+            : 'bg-ivory text-zinc-600 border border-hairline hover:bg-sage/60'
+        }">${v.label}</button>
+      `).join('');
+
+      document.getElementById('cook-transcript').textContent = COOK_NOTES[state.cookLang].text;
+
+      // Build Waveform Bars if empty
+      const wf = document.getElementById('voice-waveform');
+      if (wf.children.length === 0) {
+        const heights = [35, 65, 90, 50, 80, 100, 60, 40, 85, 95, 55, 75, 45, 90, 70, 50, 80, 60, 40, 75, 95, 55, 45, 35];
+        wf.innerHTML = heights.map((h, i) => `
+          <div class="wave-bar flex-1 rounded-full bg-forest/35" style="height: ${h}%; animation-delay: ${(i % 6) * 0.12}s"></div>
+        `).join('');
+      }
+
+      // Workouts List
+      document.getElementById('workout-list').innerHTML = WORKOUTS.map((w) => {
+        const done = !!state.checkedWorkouts[w.id];
+        return `
+          <button onclick="toggleWorkout('${w.id}')" class="w-full text-left p-3 rounded-xl border transition-all flex items-start gap-3 ${
+            done ? 'bg-sage/50 border-forest/50' : 'bg-ivory/70 border-hairline hover:bg-white'
+          }">
+            <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ${
+              done ? 'bg-forest text-white' : 'bg-white border border-zinc-300'
+            }">${done ? '✓' : ''}</span>
+            <div>
+              <p class="text-xs font-semibold text-charcoal">${w.day}</p>
+              <p class="text-[11px] text-zinc-500 mt-0.5">${w.detail}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setDietMode(mode) {
+      state.dietMode = mode;
+      renderTab4();
+    }
+
+    function toggleMeal(id) {
+      state.checkedMeals[id] = !state.checkedMeals[id];
+      renderTab4();
+    }
+
+    function setCookLang(lang) {
+      state.cookLang = lang;
+      renderTab4();
+    }
+
+    function toggleWorkout(id) {
+      state.checkedWorkouts[id] = !state.checkedWorkouts[id];
+      renderTab4();
+    }
+
+    function toggleVoiceNote() {
+      const btn = document.getElementById('play-voice-btn');
+      const wf = document.getElementById('voice-waveform');
+      const timer = document.getElementById('voice-timer');
+      const transcript = document.getElementById('cook-transcript');
+
+      if (state.isPlayingVoice) {
+        clearInterval(state.voiceInterval);
+        state.isPlayingVoice = false;
+        wf.classList.remove('wave-playing');
+        transcript.classList.remove('ring-2', 'ring-forest/30', 'bg-white');
+        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 ml-0.5"></i>`;
+        lucide.createIcons();
+        return;
+      }
+
+      state.isPlayingVoice = true;
+      state.voiceSec = 0;
+      wf.classList.add('wave-playing');
+      transcript.classList.add('ring-2', 'ring-forest/30', 'bg-white');
+      btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+
+      state.voiceInterval = setInterval(() => {
+        state.voiceSec++;
+        const sStr = state.voiceSec < 10 ? `0${state.voiceSec}` : `${state.voiceSec}`;
+        timer.textContent = `0:${sStr} / 0:18`;
+
+        // Color progressed bars
+        const bars = wf.querySelectorAll('.wave-bar');
+        const filledCount = Math.floor((state.voiceSec / 18) * bars.length);
+        bars.forEach((b, i) => {
+          b.style.backgroundColor = i < filledCount ? '#12372A' : 'rgba(18, 55, 42, 0.3)';
+        });
+
+        if (state.voiceSec >= 18) {
+          toggleVoiceNote();
+          timer.textContent = '0:00 / 0:18';
+          bars.forEach((b) => (b.style.backgroundColor = 'rgba(18, 55, 42, 0.35)'));
+        }
+      }, 1000);
+    }
+
+    // ==================== TAB 5: VC UNIT ECONOMICS MODEL ====================
+    function updateVcModel() {
+      const price = Number(document.getElementById('slider-price').value);
+      const cogs = Number(document.getElementById('slider-cogs').value);
+      const attach = Number(document.getElementById('slider-attach').value);
+      const churnPct = Number(document.getElementById('slider-churn').value);
+      const cac = Number(document.getElementById('slider-cac').value);
+
+      // Update slider readouts
+      document.getElementById('val-price').textContent = '₹' + price.toLocaleString('en-IN');
+      document.getElementById('val-cogs').textContent = '₹' + cogs.toLocaleString('en-IN');
+      document.getElementById('val-attach').textContent = '₹' + attach.toLocaleString('en-IN');
+      document.getElementById('val-churn').textContent = churnPct.toFixed(1) + '%';
+      document.getElementById('val-cac').textContent = '₹' + cac.toLocaleString('en-IN');
+
+      // Core Financial Calculations
+      const fixedOps = 1170; // Labs 450 + Tele-Endo 350 + Cold-Chain 250 + Tech 120
+      const totalArpu = price + attach;
+      const attachMargin = attach * 0.45;
+      const monthlyCm = (price - cogs - fixedOps) + attachMargin;
+      const cmPct = totalArpu > 0 ? (monthlyCm / totalArpu) * 100 : 0;
+
+      const churn = churnPct / 100;
+      const tenure = 1 / churn;
+      const activeLtv = Math.max(0, monthlyCm * tenure);
+      const offrampLtv = 5800; // Illustrative 12-mo ₹1,299/mo Kaya Longevity retention bridge
+      const ltvCac = cac > 0 ? activeLtv / cac : 0;
+      const payback = monthlyCm > 0 ? cac / monthlyCm : 99;
+
+      // Update KPI Cards
+      document.getElementById('kpi-arpu').textContent = '₹' + Math.round(totalArpu).toLocaleString('en-IN');
+      document.getElementById('kpi-cm').textContent = '₹' + Math.round(monthlyCm).toLocaleString('en-IN');
+      document.getElementById('kpi-cm-pct').textContent = `${cmPct.toFixed(1)}% Margin`;
+      document.getElementById('kpi-cm-pct').className = `text-[11px] font-semibold mt-0.5 ${cmPct >= 25 ? 'text-emerald-700' : 'text-terracotta'}`;
+      document.getElementById('kpi-tenure').textContent = `${tenure.toFixed(1)} mo`;
+      document.getElementById('kpi-ltv').textContent = '₹' + Math.round(activeLtv).toLocaleString('en-IN');
+      document.getElementById('kpi-offramp-ltv').textContent = `+₹${offrampLtv.toLocaleString('en-IN')} Off-Ramp Boost`;
+
+      const ltvCacEl = document.getElementById('kpi-ltv-cac');
+      ltvCacEl.textContent = `${ltvCac.toFixed(1)}x`;
+      ltvCacEl.className = `font-display text-2xl font-bold mt-1 ${ltvCac >= 3.0 ? 'text-emerald-700' : 'text-terracotta'}`;
+
+      document.getElementById('kpi-payback').textContent = payback >= 36 ? '>36 mo' : `${payback.toFixed(1)} mo`;
+
+      // Build 12-Month Cumulative Contribution Curve (with retention decay)
+      const labels = [];
+      const cumContribution = [];
+      const cacLine = [];
+      let running = 0;
+      let breakevenMonth = null;
+
+      for (let m = 1; m <= 12; m++) {
+        labels.push(`M${m}`);
+        const retained = Math.pow(1 - churn, m - 1);
+        running += Math.max(0, monthlyCm * retained);
+        cumContribution.push(Math.round(running));
+        cacLine.push(cac);
+        if (breakevenMonth === null && running >= cac) {
+          breakevenMonth = m;
+        }
+      }
+
+      const badge = document.getElementById('breakeven-badge');
+      badge.textContent = breakevenMonth ? `Breakeven: Month ${breakevenMonth}` : 'Breakeven: >12 Months';
+      badge.className = breakevenMonth && breakevenMonth <= 7
+        ? 'px-2.5 py-1 rounded-full text-xs font-semibold bg-sage text-forest'
+        : 'px-2.5 py-1 rounded-full text-xs font-semibold bg-terracotta-light text-terracotta';
+
+      renderVcChart(labels, cumContribution, cacLine);
+    }
+
+    function renderVcChart(labels, cumContribution, cacLine) {
+      const ctx = document.getElementById('vcPaybackChart');
+      if (!ctx) return;
+
+      if (vcPaybackChartInstance) {
+        vcPaybackChartInstance.destroy();
+      }
+
+      vcPaybackChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Cumulative Cohort Contribution (₹)',
+              data: cumContribution,
+              borderColor: '#12372A',
+              backgroundColor: 'rgba(18, 55, 42, 0.12)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 3.5,
+            },
+            {
+              label: 'Blended CAC Threshold (₹)',
+              data: cacLine,
+              borderColor: '#C86446',
+              borderDash: [6, 4],
+              borderWidth: 2,
+              fill: false,
+              pointRadius: 0,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          },
+          scales: {
+            y: {
+              grid: { color: '#E7E5E0' },
+              ticks: { font: { family: 'Plus Jakarta Sans', size: 11 }, callback: (v) => '₹' + v.toLocaleString('en-IN') },
+            },
+            x: { grid: { display: false } },
+          },
+        },
+      });
+    }
+
+    function resetVcModel() {
+      document.getElementById('slider-price').value = 3999;
+      document.getElementById('slider-cogs').value = 1650;
+      document.getElementById('slider-attach').value = 450;
+      document.getElementById('slider-churn').value = 6.5;
+      document.getElementById('slider-cac').value = 6000;
+      updateVcModel();
+    }
+
+    // ==================== 4. INITIALIZE ON LOAD ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      switchTab('intake');
+    });
+  </script>
+</body>
+</html>
