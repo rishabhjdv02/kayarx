@@ -35,7 +35,6 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Waveform animation for Didi WhatsApp Voice Note */
     .wave-bar {
       transition: height 0.15s ease, background-color 0.2s ease;
     }
@@ -46,7 +45,6 @@
       0% { transform: scaleY(0.35); }
       100% { transform: scaleY(1.15); }
     }
-    /* Custom range slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -84,10 +82,12 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- Native HTML Audio Element for optional MP3s -->
+  <audio id="didiAudioEl" preload="auto"></audio>
+
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-[#FAFAF7]/95 backdrop-blur border-b border-[#E7E3DA]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('assessment')">
         <div class="w-9 h-9 rounded-xl bg-[#133A2E] text-white flex items-center justify-center font-display font-extrabold text-lg tracking-tight shadow-sm">
           K
@@ -101,7 +101,6 @@
         </div>
       </div>
 
-      <!-- Nav Tabs -->
       <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 w-full lg:w-auto">
         <button data-tab="assessment" onclick="switchTab('assessment')" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-[#133A2E] text-white">
           1. Assessment
@@ -122,7 +121,7 @@
     </div>
   </header>
 
-  <!-- Active Persona Bar (visible on Tabs 2, 3, 4) -->
+  <!-- Active Persona Bar -->
   <div id="personaBanner" class="hidden bg-[#133A2E] text-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
@@ -145,7 +144,6 @@
 
     <!-- ==================== TAB 1: ASSESSMENT ==================== -->
     <section id="tab-assessment" class="tab-panel active space-y-6">
-      <!-- Thesis Banner -->
       <div class="rounded-2xl bg-[#133A2E] text-white p-6 sm:p-8 relative overflow-hidden shadow-sm">
         <div class="max-w-3xl relative z-10 space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-medium">
@@ -163,18 +161,14 @@
         </div>
       </div>
 
-      <!-- Persona Selector + Mock Upload -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-8 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-lg font-bold text-[#133A2E]">Metabolic & Sarcopenia Risk Assessment</h2>
-              <p class="text-xs sm:text-sm text-neutral-600">Select an Indian patient profile below to load their biomarker dashboard, titration plan, and Didi kitchen voice note.</p>
-            </div>
+          <div>
+            <h2 class="text-lg font-bold text-[#133A2E]">Metabolic & Sarcopenia Risk Assessment</h2>
+            <p class="text-xs sm:text-sm text-neutral-600">Select an Indian patient profile below to load their biomarker dashboard, titration plan, and Didi kitchen voice note.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <!-- Persona 1: Rohan -->
             <div id="card-rohan" onclick="selectPersona('rohan', true)" class="persona-card cursor-pointer rounded-2xl bg-white border-2 border-[#133A2E] p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
@@ -197,7 +191,6 @@
               </button>
             </div>
 
-            <!-- Persona 2: Priya -->
             <div id="card-priya" onclick="selectPersona('priya', true)" class="persona-card cursor-pointer rounded-2xl bg-white border border-[#E5E0D6] p-4 shadow-sm hover:shadow-md hover:border-[#133A2E] transition flex flex-col justify-between">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
@@ -220,7 +213,6 @@
               </button>
             </div>
 
-            <!-- Persona 3: Vikram -->
             <div id="card-vikram" onclick="selectPersona('vikram', true)" class="persona-card cursor-pointer rounded-2xl bg-white border border-[#E5E0D6] p-4 shadow-sm hover:shadow-md hover:border-[#133A2E] transition flex flex-col justify-between">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
@@ -245,7 +237,6 @@
           </div>
         </div>
 
-        <!-- Mock Lab PDF Upload -->
         <div class="lg:col-span-4 rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-sm text-[#133A2E]">Upload Lab Report PDF</h3>
@@ -283,7 +274,6 @@
         </button>
       </div>
 
-      <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="rounded-2xl bg-white border border-[#E5E0D6] p-4 shadow-sm">
           <p class="text-xs text-neutral-500">Metabolic Age</p>
@@ -309,9 +299,7 @@
         </div>
       </div>
 
-      <!-- Chart + Biomarker Breakdown -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- SVG Trajectory Chart -->
         <div class="lg:col-span-7 rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
@@ -326,21 +314,18 @@
 
           <div class="w-full overflow-x-auto">
             <svg viewBox="0 0 560 250" class="w-full h-auto" role="img" aria-label="6-Month Body Composition Trajectory">
-              <!-- Grid Lines -->
               <line x1="55" y1="30" x2="530" y2="30" stroke="#EFECE6" stroke-width="1" />
               <line x1="55" y1="80" x2="530" y2="80" stroke="#EFECE6" stroke-width="1" />
               <line x1="55" y1="130" x2="530" y2="130" stroke="#EFECE6" stroke-width="1" />
               <line x1="55" y1="180" x2="530" y2="180" stroke="#EFECE6" stroke-width="1" />
               <line x1="55" y1="215" x2="530" y2="215" stroke="#D5CFC3" stroke-width="1.2" />
 
-              <!-- Y Axis Labels -->
               <text x="48" y="34" text-anchor="end" font-size="10" fill="#737373">100%</text>
               <text x="48" y="84" text-anchor="end" font-size="10" fill="#737373">95%</text>
               <text x="48" y="134" text-anchor="end" font-size="10" fill="#737373">90%</text>
               <text x="48" y="184" text-anchor="end" font-size="10" fill="#737373">85%</text>
               <text x="14" y="125" text-anchor="middle" font-size="10" fill="#525252" transform="rotate(-90 14 125)">Lean Muscle Retained</text>
 
-              <!-- X Axis Labels -->
               <text x="65" y="234" text-anchor="middle" font-size="10" fill="#737373">Month 0</text>
               <text x="140" y="234" text-anchor="middle" font-size="10" fill="#737373">Month 1</text>
               <text x="215" y="234" text-anchor="middle" font-size="10" fill="#737373">Month 2</text>
@@ -349,23 +334,17 @@
               <text x="440" y="234" text-anchor="middle" font-size="10" fill="#737373">Month 5</text>
               <text x="515" y="234" text-anchor="middle" font-size="10" fill="#737373">Month 6</text>
 
-              <!-- Shaded Gap Area -->
-              <path id="chart-gap-area" d="M 65 30 L 140 34 L 215 39 L 290 42 L 365 44 L 440 43 L 515 41 L 515 186 L 440 168 L 365 148 L 290 122 L 215 95 L 140 64 Z" fill="#C86D51" fill-opacity="0.10" />
+              <path d="M 65 30 L 140 34 L 215 39 L 290 42 L 365 44 L 440 43 L 515 41 L 515 186 L 440 168 L 365 148 L 290 122 L 215 95 L 140 64 Z" fill="#C86D51" fill-opacity="0.10" />
+              <path d="M 65 30 L 140 64 L 215 95 L 290 122 L 365 148 L 440 168 L 515 186" fill="none" stroke="#C86D51" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+              <path d="M 65 30 L 140 34 L 215 39 L 290 42 L 365 44 L 440 43 L 515 41" fill="none" stroke="#133A2E" stroke-width="3.5" stroke-linecap="round" />
 
-              <!-- Unsupervised Generic Line (Sharp muscle loss) -->
-              <path id="chart-line-unsup" d="M 65 30 L 140 64 L 215 95 L 290 122 L 365 148 L 440 168 L 515 186" fill="none" stroke="#C86D51" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
-
-              <!-- KayaRx Protocol Line (Preserves ~98%+ lean mass) -->
-              <path id="chart-line-kaya" d="M 65 30 L 140 34 L 215 39 L 290 42 L 365 44 L 440 43 L 515 41" fill="none" stroke="#133A2E" stroke-width="3.5" stroke-linecap="round" />
-
-              <!-- End Dots & Labels -->
               <circle cx="515" cy="41" r="5" fill="#133A2E" />
               <rect x="372" y="16" width="142" height="20" rx="6" fill="#133A2E" />
-              <text id="chart-label-kaya" x="443" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">KayaRx: 98.5% retained</text>
+              <text x="443" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">KayaRx: 98.5% retained</text>
 
               <circle cx="515" cy="186" r="5" fill="#C86D51" />
               <rect x="348" y="191" width="170" height="20" rx="6" fill="#FCECE7" />
-              <text id="chart-label-unsup" x="433" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#B85032">Unsupervised: ~35% loss from muscle</text>
+              <text x="433" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#B85032">Unsupervised: ~35% loss from muscle</text>
             </svg>
           </div>
           <p class="text-[11px] text-neutral-500">
@@ -373,19 +352,16 @@
           </p>
         </div>
 
-        <!-- Biomarker Flags List -->
         <div class="lg:col-span-5 rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base text-[#133A2E]">Key Flagged Biomarkers</h3>
               <span class="text-[11px] font-medium text-neutral-500">Quarterly Re-test Loop</span>
             </div>
-            <div id="biomarker-list" class="space-y-3">
-              <!-- Populated by JS -->
-            </div>
+            <div id="biomarker-list" class="space-y-3"></div>
           </div>
           <div class="mt-4 pt-3 border-t border-neutral-100 rounded-xl bg-[#FAFAF7] p-3 text-xs text-neutral-700">
-            <strong class="text-[#133A2E]">Retention Moat:</strong> Quarterly home phlebotomy re-tests anchor member retention far beyond initial weight loss—converting a short-term drug purchase into a multi-year longevity OS.
+            <strong class="text-[#133A2E]">Retention Moat:</strong> Quarterly home phlebotomy re-tests anchor member retention beyond initial weight loss—converting a short-term drug purchase into a multi-year longevity OS.
           </div>
         </div>
       </div>
@@ -403,7 +379,6 @@
         </button>
       </div>
 
-      <!-- 4-Step Titration Stepper -->
       <div class="rounded-2xl bg-white border border-[#E5E0D6] p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -452,9 +427,7 @@
         </div>
       </div>
 
-      <!-- Cold-Chain Telemetry + Side-Effect Check-in -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Cold-Chain Tracker -->
         <div class="rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base text-[#133A2E]">Live Cold-Chain Pen Verification</h3>
@@ -485,7 +458,6 @@
           </div>
         </div>
 
-        <!-- Interactive Side-Effect Check-In -->
         <div class="rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm space-y-4">
           <div>
             <h3 class="font-bold text-base text-[#133A2E]">Weekly Side-Effect Triage</h3>
@@ -524,7 +496,6 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- LEFT: WhatsApp Voice Note to Cook (Didi) -->
         <div class="lg:col-span-6 rounded-2xl border border-[#E5E0D6] overflow-hidden shadow-sm bg-white flex flex-col">
-          <!-- WhatsApp Header -->
           <div class="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-9 h-9 rounded-full bg-emerald-200 text-[#075E54] font-bold flex items-center justify-center text-sm">
@@ -535,14 +506,13 @@
                 <p class="text-[11px] text-emerald-200">KayaRx Auto-Dispatch • 8:00 AM Daily</p>
               </div>
             </div>
-            <!-- Voice Accent Switch -->
+            <!-- Hinglish / English Toggle -->
             <div class="flex items-center gap-1 bg-white/15 rounded-lg p-0.5 text-[11px]">
-              <button id="lang-hi" onclick="setVoiceLang('hi')" class="px-2 py-0.5 rounded-md bg-white text-[#075E54] font-semibold transition">Hindi</button>
-              <button id="lang-en" onclick="setVoiceLang('en')" class="px-2 py-0.5 rounded-md text-white/90 hover:text-white transition">Hinglish</button>
+              <button id="lang-hinglish" onclick="setVoiceLang('hinglish')" class="px-2.5 py-0.5 rounded-md bg-white text-[#075E54] font-semibold transition">Hinglish</button>
+              <button id="lang-english" onclick="setVoiceLang('english')" class="px-2.5 py-0.5 rounded-md text-white/90 hover:text-white transition">English</button>
             </div>
           </div>
 
-          <!-- WhatsApp Chat Area -->
           <div class="wa-bg p-4 sm:p-5 flex-1 space-y-3">
             <div class="text-center">
               <span class="text-[10px] font-medium uppercase tracking-wider bg-white/80 text-neutral-600 px-2.5 py-0.5 rounded-md shadow-sm">Today • Automated from Bloodwork & Protein Floor</span>
@@ -551,7 +521,6 @@
             <!-- Voice Note Bubble -->
             <div class="ml-auto max-w-[92%] rounded-2xl rounded-tr-none bg-[#D9FDD3] p-3.5 shadow-sm border border-[#c5ecc0] space-y-2.5">
               <div class="flex items-center gap-3">
-                <!-- Play / Pause Button -->
                 <button
                   id="didiPlayBtn"
                   data-cook-play="true"
@@ -559,13 +528,10 @@
                   aria-label="Play Didi WhatsApp voice note"
                   class="w-11 h-11 rounded-full bg-[#075E54] hover:bg-[#054c44] text-white flex items-center justify-center shrink-0 shadow transition active:scale-95"
                 >
-                  <!-- Play Icon -->
                   <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  <!-- Pause Icon -->
                   <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
                 </button>
 
-                <!-- Waveform -->
                 <div class="flex-1 space-y-1">
                   <div id="didiWaveform" class="flex items-center gap-[3px] h-8">
                     <span class="wave-bar w-1 bg-[#128C7E] rounded-full h-3" style="animation-delay:0.0s"></span>
@@ -594,31 +560,27 @@
                 </div>
               </div>
 
-              <!-- Transcript Box -->
               <div class="bg-white/75 rounded-xl p-2.5 text-xs text-neutral-800 leading-relaxed border border-emerald-900/10">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-[#075E54] mb-1">Transcript Sent to Sunita Didi</p>
-                <p id="didiTranscriptHi" class="font-medium"></p>
-                <p id="didiTranscriptEn" class="text-[11px] text-neutral-500 mt-1 italic"></p>
+                <p id="didiTranscriptLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#075E54] mb-1">Active Voice Script (Hinglish)</p>
+                <p id="didiTranscriptPrimary" class="font-medium"></p>
+                <p id="didiTranscriptSecondary" class="text-[11px] text-neutral-500 mt-1.5 pt-1.5 border-t border-emerald-900/10 italic"></p>
               </div>
             </div>
 
-            <!-- Cook Reply Bubble -->
-            <div class="mr-auto max-w-[72%] rounded-2xl rounded-tl-none bg-white px-3.5 py-2.5 shadow-sm text-xs text-neutral-800">
-              <p>Theek hai bhaiya/didi, aaj paneer bhurji aur kam tel mein dal bana dungi. 👍</p>
+            <div class="mr-auto max-w-[74%] rounded-2xl rounded-tl-none bg-white px-3.5 py-2.5 shadow-sm text-xs text-neutral-800">
+              <p id="didiReplyText">Theek hai bhaiya, aaj kam tel mein dal aur 100g paneer bhurji bana dungi. 👍</p>
               <p class="text-[10px] text-neutral-400 text-right mt-1">8:04 AM</p>
             </div>
           </div>
 
-          <!-- Audio Status Footer -->
-          <div class="px-4 py-2.5 bg-[#FAFAF7] border-t border-[#E5E0D6] flex items-center justify-between text-[11px] text-neutral-600">
-            <span id="audioStatusText">Click Play above to hear the Hindi cook voice note</span>
-            <span id="voiceEngineBadge" class="font-mono text-[10px] text-neutral-500">Web Speech Ready</span>
+          <div class="px-4 py-2.5 bg-[#FAFAF7] border-t border-[#E5E0D6] flex items-center justify-between gap-2 text-[11px] text-neutral-600">
+            <span id="audioStatusText">Click Play above to hear the Hinglish cook voice note</span>
+            <span id="voiceEngineBadge" class="font-mono text-[10px] text-neutral-500 shrink-0">Checking audio...</span>
           </div>
         </div>
 
         <!-- RIGHT: Indian Protein Swaps + Resistance Checklist -->
         <div class="lg:col-span-6 space-y-5">
-          <!-- Protein Swaps Card -->
           <div class="rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <div>
@@ -627,12 +589,9 @@
               </div>
               <span id="diet-floor-pill" class="px-2.5 py-1 rounded-full bg-[#E8F0EC] text-[#133A2E] text-xs font-bold">105g Protein Floor</span>
             </div>
-            <div id="meal-swaps-list" class="space-y-2.5">
-              <!-- Populated by JS -->
-            </div>
+            <div id="meal-swaps-list" class="space-y-2.5"></div>
           </div>
 
-          <!-- Hypertrophy Workout Checklist -->
           <div class="rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <div>
@@ -682,7 +641,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Sliders -->
         <div class="lg:col-span-5 rounded-2xl bg-white border border-[#E5E0D6] p-5 sm:p-6 shadow-sm space-y-5">
           <h3 class="font-bold text-base text-[#133A2E]">Key Operating Levers</h3>
 
@@ -729,7 +687,6 @@
           </div>
         </div>
 
-        <!-- Output Cards & P&L Waterfall -->
         <div class="lg:col-span-7 space-y-5">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
             <div class="rounded-2xl bg-[#133A2E] text-white p-4 shadow-sm">
@@ -764,7 +721,6 @@
             </div>
           </div>
 
-          <!-- Per-Member Monthly Waterfall -->
           <div class="rounded-2xl bg-white border border-[#E5E0D6] p-5 shadow-sm space-y-3">
             <h3 class="font-bold text-sm text-[#133A2E]">Monthly Unit Economics Waterfall (Per Active Member)</h3>
             <div class="space-y-2.5 text-xs">
@@ -800,7 +756,6 @@
 
   </main>
 
-  <!-- Subtle Footer -->
   <footer class="border-t border-[#E7E3DA] bg-white/60 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500">
       <span><strong>KayaRx</strong> — Interactive Consumer HealthTech Prototype for India</span>
@@ -826,8 +781,14 @@
         doctorNote: "Prescribed by Dr. Ananya Deshmukh (MD Endocrinology) • Calibrated for vegetarian sarcopenia risk",
         dietSubtitle: "Closing Rohan's -63g vegetarian protein gap within 1,650 kcal",
         dietFloor: "105g Protein Floor",
-        didiHi: "नमस्ते दीदी, आज रोहन भैया के लंच में दाल में तेल एक चम्मच से कम रखना, और साथ में सौ ग्राम लो-फैट पनीर या सोया भुर्जी ज़रूर बना देना। रोटी दो से कम और सलाद ज़्यादा रखना है।",
-        didiEn: "Namaste didi, aaj Rohan bhaiya ke lunch mein dal mein oil ek spoon se kam rakhna, aur 100 gram low-fat paneer ya soya bhurji zaroor banana. Roti do se kam aur salad zyada rakhna hai.",
+        audioFiles: {
+          hinglish: "./didi-note.mp3",
+          english: "./didi-note-en.mp3"
+        },
+        didiHinglish: "Namaste didi, aaj Rohan bhaiya ke lunch mein dal mein oil ek spoon se kam rakhna, aur saath mein 100 gram low-fat paneer ya soya bhurji zaroor banana. Roti do se kam aur salad zyada rakhna hai.",
+        didiEnglish: "Hi Sunita Didi, for Rohan's lunch today please use less than one teaspoon of oil in the dal, and prepare 100 grams of low-fat paneer or soya bhurji on the side. Keep it to one roti with an extra portion of salad.",
+        didiReplyHinglish: "Theek hai bhaiya, aaj kam tel mein dal aur 100g paneer bhurji bana dungi. 👍",
+        didiReplyEnglish: "Got it, I will keep the dal light on oil and make 100g paneer bhurji for lunch today. 👍",
         biomarkers: [
           { name: "HbA1c (3-Month Glucose)", value: "6.3%", status: "Elevated", color: "text-[#C86D51] bg-[#FCECE7]", detail: "Pre-diabetic zone; ideal <5.6%" },
           { name: "Triglycerides", value: "195 mg/dL", status: "High", color: "text-[#C86D51] bg-[#FCECE7]", detail: "Refined carb & oil-heavy dinner load" },
@@ -855,8 +816,14 @@
         doctorNote: "Prescribed by Dr. Meera Subramanian (MD Endocrinology) • Low-GI PCOS + Vitamin D repletion protocol",
         dietSubtitle: "Closing Priya's -42g protein gap & stabilizing post-meal glucose spikes",
         dietFloor: "90g Protein Floor",
-        didiHi: "नमस्ते दीदी, आज प्रिया दीदी के टिफ़िन में पोहा की जगह तीन उबले अंडे का सफ़ेद हिस्सा और अंकुरित मूंग का सलाद देना। लंच में सफ़ेद चावल कम और पालक पनीर बिना क्रीम के बनाना।",
-        didiEn: "Namaste didi, aaj Priya didi ke tiffin mein poha ki jagah teen boiled egg whites aur sprouted moong salad dena. Lunch mein white rice kam aur palak paneer bina cream ke banana.",
+        audioFiles: {
+          hinglish: "./priya-note.mp3",
+          english: "./priya-note-en.mp3"
+        },
+        didiHinglish: "Namaste didi, aaj Priya didi ke tiffin mein poha ki jagah teen boiled egg whites aur sprouted moong salad dena. Lunch mein white rice kam aur palak paneer bina cream ke banana.",
+        didiEnglish: "Hi Sunita Didi, for Priya's breakfast tiffin today please replace poha with three boiled egg whites and sprouted moong salad. For lunch, keep white rice to half a cup and cook palak paneer without cream.",
+        didiReplyHinglish: "Ji didi, aaj egg whites aur bina cream ka palak paneer pack kar dungi. 👍",
+        didiReplyEnglish: "Understood, I will pack the boiled egg whites and make low-oil palak paneer without cream today. 👍",
         biomarkers: [
           { name: "Fasting Insulin", value: "16.2 µIU/mL", status: "High", color: "text-[#C86D51] bg-[#FCECE7]", detail: "Key PCOS insulin-resistance driver" },
           { name: "Vitamin D (25-OH)", value: "14 ng/mL", status: "Deficient", color: "text-[#C86D51] bg-[#FCECE7]", detail: "Impairs muscle recovery & energy" },
@@ -884,8 +851,14 @@
         doctorNote: "Prescribed by Dr. Rajeshwar Rao (MD Endocrinology) • Glycemic + lipid reduction with strict strength floor",
         dietSubtitle: "Closing Vikram's -60g protein gap while lowering saturated fat & LDL",
         dietFloor: "115g Protein Floor",
-        didiHi: "नमस्ते दीदी, आज विक्रम सर के डिनर में ग्रेवी वाला मटन या तला हुआ खाना नहीं बनाना है। डेढ़ सौ ग्राम ग्रिल्ड चिकन ब्रेस्ट या फिश कम तेल में और साथ में उबली हुई सब्ज़ी तैयार रखना।",
-        didiEn: "Namaste didi, aaj Vikram sir ke dinner mein gravy wala mutton ya fried khana nahi banana hai. 150 gram grilled chicken breast ya fish kam oil mein aur saath mein sautéed sabzi ready rakhna.",
+        audioFiles: {
+          hinglish: "./vikram-note.mp3",
+          english: "./vikram-note-en.mp3"
+        },
+        didiHinglish: "Namaste didi, aaj Vikram sir ke dinner mein gravy wala mutton ya fried khana nahi banana hai. 150 gram grilled chicken breast ya fish kam oil mein aur saath mein sautéed sabzi ready rakhna.",
+        didiEnglish: "Hi Sunita Didi, for Vikram's dinner tonight please skip heavy mutton gravy or fried items. Prepare 150 grams of pan-seared chicken breast or fish with one teaspoon of oil alongside sautéed greens.",
+        didiReplyHinglish: "Theek hai sir, aaj kam tel mein grilled chicken aur sabzi bana ke rakh dungi. 👍",
+        didiReplyEnglish: "Got it, I will prepare low-oil pan-seared chicken breast and sautéed vegetables for dinner tonight. 👍",
         biomarkers: [
           { name: "HbA1c", value: "7.1%", status: "Diabetic", color: "text-[#C86D51] bg-[#FCECE7]", detail: "High priority for supervised GLP-1" },
           { name: "LDL Cholesterol", value: "158 mg/dL", status: "High", color: "text-[#C86D51] bg-[#FCECE7]", detail: "Cut ghee/butter; raise soluble fiber" },
@@ -901,11 +874,69 @@
     };
 
     let currentPersonaKey = 'rohan';
-    let voiceLangMode = 'hi'; // 'hi' or 'en'
+    let voiceLangMode = 'hinglish'; // 'hinglish' or 'english'
     let isDidiPlaying = false;
     let timerInterval = null;
     let elapsedSec = 0;
     let cachedVoices = [];
+    const availableMp3s = {
+      rohan: { hinglish: false, english: false },
+      priya: { hinglish: false, english: false },
+      vikram: { hinglish: false, english: false }
+    };
+
+    const didiAudioEl = document.getElementById('didiAudioEl');
+
+    async function detectHostedMp3s() {
+      for (const key of Object.keys(PERSONAS)) {
+        for (const mode of ['hinglish', 'english']) {
+          try {
+            const res = await fetch(PERSONAS[key].audioFiles[mode], { method: 'HEAD', cache: 'no-store' });
+            if (res.ok) availableMp3s[key][mode] = true;
+          } catch (e) {}
+        }
+      }
+      updateAudioBadge();
+    }
+
+    function updateAudioBadge() {
+      const badge = document.getElementById('voiceEngineBadge');
+      if (!badge) return;
+      if (availableMp3s[currentPersonaKey][voiceLangMode]) {
+        badge.textContent = 'AI Voice MP3 Ready ✓';
+        badge.className = 'font-mono text-[10px] text-emerald-700 font-semibold shrink-0';
+      } else if (cachedVoices.length) {
+        badge.textContent = 'Browser Voice Ready';
+        badge.className = 'font-mono text-[10px] text-neutral-500 shrink-0';
+      } else {
+        badge.textContent = 'Web Speech Active';
+        badge.className = 'font-mono text-[10px] text-neutral-500 shrink-0';
+      }
+    }
+
+    function renderDidiTranscript() {
+      const p = PERSONAS[currentPersonaKey];
+      const labelEl = document.getElementById('didiTranscriptLabel');
+      const primaryEl = document.getElementById('didiTranscriptPrimary');
+      const secondaryEl = document.getElementById('didiTranscriptSecondary');
+      const replyEl = document.getElementById('didiReplyText');
+      const statusEl = document.getElementById('audioStatusText');
+
+      if (voiceLangMode === 'hinglish') {
+        labelEl.textContent = 'Active Voice Script (Hinglish)';
+        primaryEl.textContent = '“' + p.didiHinglish + '”';
+        secondaryEl.textContent = 'English translation: ' + p.didiEnglish;
+        replyEl.textContent = p.didiReplyHinglish;
+        if (!isDidiPlaying) statusEl.textContent = 'Click Play above to hear the Hinglish cook voice note';
+      } else {
+        labelEl.textContent = 'Active Voice Script (English)';
+        primaryEl.textContent = '“' + p.didiEnglish + '”';
+        secondaryEl.textContent = 'Hinglish equivalent: ' + p.didiHinglish;
+        replyEl.textContent = p.didiReplyEnglish;
+        if (!isDidiPlaying) statusEl.textContent = 'Click Play above to hear the English cook voice note';
+      }
+      updateAudioBadge();
+    }
 
     // ==================== TAB NAVIGATION ====================
     function switchTab(tabId) {
@@ -914,7 +945,6 @@
       const target = document.getElementById('tab-' + tabId);
       if (target) target.classList.add('active');
 
-      // Update nav button styles
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isEcon = btn.dataset.tab === 'economics';
         if (btn.dataset.tab === tabId) {
@@ -928,7 +958,6 @@
         }
       });
 
-      // Show active persona bar on Tabs 2, 3, 4
       const banner = document.getElementById('personaBanner');
       if (['biomarkers', 'clinical', 'kitchen'].includes(tabId)) {
         banner.classList.remove('hidden');
@@ -944,7 +973,6 @@
       currentPersonaKey = key;
       const p = PERSONAS[key];
 
-      // Update card borders on Tab 1
       ['rohan', 'priya', 'vikram'].forEach(k => {
         const card = document.getElementById('card-' + k);
         if (!card) return;
@@ -960,11 +988,9 @@
         }
       });
 
-      // Update Banner
       document.getElementById('bannerPersonaName').textContent = p.name;
       document.getElementById('bannerPersonaTag').textContent = p.tag;
 
-      // Update Tab 2 Biomarkers
       document.getElementById('kpi-metabolic-age').textContent = p.metabolicAge;
       document.getElementById('kpi-metabolic-delta').textContent = p.metabolicDelta;
       document.getElementById('kpi-hba1c').textContent = p.hba1c;
@@ -976,9 +1002,7 @@
       badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold ' + p.sarcopeniaStyle;
       document.getElementById('kpi-sarcopenia-note').textContent = p.sarcopeniaNote;
 
-      // Biomarker rows
-      const bioContainer = document.getElementById('biomarker-list');
-      bioContainer.innerHTML = p.biomarkers.map(b => `
+      document.getElementById('biomarker-list').innerHTML = p.biomarkers.map(b => `
         <div class="flex items-center justify-between p-3 rounded-xl bg-[#FAFAF7] border border-[#EDE9E0]">
           <div>
             <p class="text-xs font-bold text-neutral-900">${b.name}</p>
@@ -991,14 +1015,9 @@
         </div>
       `).join('');
 
-      // Update Tab 3 Doctor Note
       document.getElementById('clinical-doctor-note').textContent = p.doctorNote;
-
-      // Update Tab 4 Kitchen & Didi Transcript
       document.getElementById('diet-target-subtitle').textContent = p.dietSubtitle;
       document.getElementById('diet-floor-pill').textContent = p.dietFloor;
-      document.getElementById('didiTranscriptHi').textContent = '“' + p.didiHi + '”';
-      document.getElementById('didiTranscriptEn').textContent = p.didiEn;
 
       document.getElementById('meal-swaps-list').innerHTML = p.swaps.map(s => `
         <div class="p-3 rounded-xl bg-[#FAFAF7] border border-[#EDE9E0] flex items-start justify-between gap-3">
@@ -1009,6 +1028,8 @@
           <span class="shrink-0 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-bold">${s.gain}</span>
         </div>
       `).join('');
+
+      renderDidiTranscript();
 
       if (autoJump) {
         switchTab('biomarkers');
@@ -1052,19 +1073,11 @@
       }
     }
 
-    // ==================== DIDI WHATSAPP VOICE ENGINE ====================
+    // ==================== DIDI WHATSAPP AUDIO ENGINE (HINGLISH + ENGLISH) ====================
     function loadSpeechVoices() {
       if (!('speechSynthesis' in window)) return;
       cachedVoices = window.speechSynthesis.getVoices() || [];
-      const hi = cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
-      const enIn = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === 'en-in');
-      const badge = document.getElementById('voiceEngineBadge');
-      if (badge) {
-        if (hi) badge.textContent = 'Voice: ' + hi.lang + ' (Hindi Ready)';
-        else if (enIn) badge.textContent = 'Voice: en-IN (Fallback Ready)';
-        else if (cachedVoices.length) badge.textContent = 'Voice: System Default';
-        else badge.textContent = 'Web Speech Active';
-      }
+      updateAudioBadge();
     }
 
     if ('speechSynthesis' in window) {
@@ -1075,56 +1088,121 @@
     function setVoiceLang(lang) {
       stopDidiVoice();
       voiceLangMode = lang;
-      const hiBtn = document.getElementById('lang-hi');
-      const enBtn = document.getElementById('lang-en');
-      if (lang === 'hi') {
-        hiBtn.className = 'px-2 py-0.5 rounded-md bg-white text-[#075E54] font-semibold transition';
-        enBtn.className = 'px-2 py-0.5 rounded-md text-white/90 hover:text-white transition';
+      const hiBtn = document.getElementById('lang-hinglish');
+      const enBtn = document.getElementById('lang-english');
+      if (lang === 'hinglish') {
+        hiBtn.className = 'px-2.5 py-0.5 rounded-md bg-white text-[#075E54] font-semibold transition';
+        enBtn.className = 'px-2.5 py-0.5 rounded-md text-white/90 hover:text-white transition';
       } else {
-        enBtn.className = 'px-2 py-0.5 rounded-md bg-white text-[#075E54] font-semibold transition';
-        hiBtn.className = 'px-2 py-0.5 rounded-md text-white/90 hover:text-white transition';
+        enBtn.className = 'px-2.5 py-0.5 rounded-md bg-white text-[#075E54] font-semibold transition';
+        hiBtn.className = 'px-2.5 py-0.5 rounded-md text-white/90 hover:text-white transition';
       }
+      renderDidiTranscript();
     }
 
-    // Subtle WhatsApp tap sound via Web Audio API so audio context unlocks reliably
-    function playTapBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(660, ctx.currentTime);
-        gain.gain.setValueAtTime(0.05, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.08);
-      } catch (e) {}
+    function formatClock(seconds) {
+      const s = Math.max(0, Math.floor(seconds || 0));
+      const m = Math.floor(s / 60);
+      const rem = String(s % 60).padStart(2, '0');
+      return `${m}:${rem}`;
+    }
+
+    didiAudioEl.addEventListener('timeupdate', () => {
+      if (!isDidiPlaying) return;
+      const dur = didiAudioEl.duration && isFinite(didiAudioEl.duration) ? didiAudioEl.duration : 11;
+      document.getElementById('didiTimer').textContent = `${formatClock(didiAudioEl.currentTime)} / ${formatClock(dur)}`;
+    });
+
+    didiAudioEl.addEventListener('ended', () => {
+      stopDidiVoice();
+    });
+
+    function setPlayingUI(active, statusMsg) {
+      isDidiPlaying = active;
+      const wave = document.getElementById('didiWaveform');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const statusEl = document.getElementById('audioStatusText');
+      if (wave) wave.classList.toggle('playing', active);
+      if (playIcon) playIcon.classList.toggle('hidden', active);
+      if (pauseIcon) pauseIcon.classList.toggle('hidden', !active);
+      if (statusEl && statusMsg) statusEl.textContent = statusMsg;
     }
 
     function stopDidiVoice() {
-      isDidiPlaying = false;
+      try {
+        didiAudioEl.pause();
+        didiAudioEl.currentTime = 0;
+      } catch (e) {}
+
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
+      window.__activeUtterance = null;
+
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
       elapsedSec = 0;
-      const wave = document.getElementById('didiWaveform');
-      const playIcon = document.getElementById('playIcon');
-      const pauseIcon = document.getElementById('pauseIcon');
+      const label = voiceLangMode === 'hinglish' ? 'Hinglish' : 'English';
+      setPlayingUI(false, `Click Play above to hear the ${label} cook voice note`);
       const timerEl = document.getElementById('didiTimer');
-      const statusEl = document.getElementById('audioStatusText');
-      if (wave) wave.classList.remove('playing');
-      if (playIcon) playIcon.classList.remove('hidden');
-      if (pauseIcon) pauseIcon.classList.add('hidden');
       if (timerEl) timerEl.textContent = '0:00 / 0:11';
-      if (statusEl) statusEl.textContent = 'Click Play above to hear the Hindi cook voice note';
+    }
+
+    function speakFallbackSync() {
+      if (!('speechSynthesis' in window)) {
+        stopDidiVoice();
+        document.getElementById('audioStatusText').textContent = 'Speech API unavailable — upload didi-note.mp3 / didi-note-en.mp3 to GitHub.';
+        return;
+      }
+
+      const p = PERSONAS[currentPersonaKey];
+      const synth = window.speechSynthesis;
+      const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
+
+      // Prefer local Indian English first, then any local English voice (avoids hanging cloud voices)
+      const localEnIn = voices.find(v => v.localService && v.lang && v.lang.toLowerCase() === 'en-in');
+      const localEn = voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith('en'));
+      const anyEnIn = voices.find(v => v.lang && v.lang.toLowerCase() === 'en-in');
+      const anyEn = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+      const chosenVoice = localEnIn || localEn || anyEnIn || anyEn || voices[0] || null;
+      const textToSpeak = voiceLangMode === 'hinglish' ? p.didiHinglish : p.didiEnglish;
+      const targetLang = chosenVoice ? chosenVoice.lang : 'en-IN';
+
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+      }
+      synth.resume();
+
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      window.__activeUtterance = utterance;
+      if (chosenVoice) utterance.voice = chosenVoice;
+      utterance.lang = targetLang;
+      utterance.rate = voiceLangMode === 'hinglish' ? 0.93 : 0.96;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      utterance.onend = () => stopDidiVoice();
+      utterance.onerror = (ev) => {
+        stopDidiVoice();
+        document.getElementById('audioStatusText').textContent =
+          `Browser voice blocked (${ev.error || 'no local voice'}) — upload didi-note.mp3 to GitHub for reliable audio.`;
+      };
+
+      const modeLabel = voiceLangMode === 'hinglish' ? 'Hinglish' : 'English';
+      setPlayingUI(true, chosenVoice ? `Playing ${modeLabel} (${chosenVoice.name})...` : `Playing ${modeLabel} voice note...`);
+
+      elapsedSec = 0;
+      timerInterval = setInterval(() => {
+        elapsedSec++;
+        document.getElementById('didiTimer').textContent = `${formatClock(elapsedSec)} / 0:11`;
+        if (elapsedSec >= 18) stopDidiVoice();
+      }, 1000);
+
+      synth.speak(utterance);
     }
 
     function toggleDidiVoice() {
@@ -1133,75 +1211,28 @@
         return;
       }
 
-      playTapBeep();
+      const p = PERSONAS[currentPersonaKey];
+      const mp3Path = p.audioFiles[voiceLangMode];
+      const modeLabel = voiceLangMode === 'hinglish' ? 'Hinglish' : 'English';
 
-      if (!('speechSynthesis' in window)) {
-        document.getElementById('audioStatusText').textContent = 'Browser does not support Speech Synthesis — try Chrome or Edge.';
+      if (availableMp3s[currentPersonaKey][voiceLangMode]) {
+        const expectedSrc = new URL(mp3Path, window.location.href).href;
+        if (didiAudioEl.src !== expectedSrc) {
+          didiAudioEl.src = mp3Path;
+        }
+        didiAudioEl.currentTime = 0;
+        setPlayingUI(true, `Playing ${modeLabel} AI voice note (MP3)...`);
+        const playPromise = didiAudioEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            availableMp3s[currentPersonaKey][voiceLangMode] = false;
+            speakFallbackSync();
+          });
+        }
         return;
       }
 
-      const p = PERSONAS[currentPersonaKey];
-      const synth = window.speechSynthesis;
-      const voices = cachedVoices.length ? cachedVoices : synth.getVoices();
-
-      const hindiVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
-      const indianEnglishVoice = voices.find(v => v.lang && v.lang.toLowerCase() === 'en-in');
-      const anyEnglishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-
-      let chosenVoice = null;
-      let textToSpeak = p.didiEn;
-      let targetLang = 'en-IN';
-
-      if (voiceLangMode === 'hi' && hindiVoice) {
-        chosenVoice = hindiVoice;
-        textToSpeak = p.didiHi;
-        targetLang = hindiVoice.lang;
-      } else if (indianEnglishVoice) {
-        chosenVoice = indianEnglishVoice;
-        textToSpeak = p.didiEn;
-        targetLang = 'en-IN';
-      } else if (hindiVoice) {
-        chosenVoice = hindiVoice;
-        textToSpeak = p.didiHi;
-        targetLang = hindiVoice.lang;
-      } else {
-        chosenVoice = anyEnglishVoice || voices[0] || null;
-        textToSpeak = p.didiEn;
-        targetLang = chosenVoice ? chosenVoice.lang : 'en-IN';
-      }
-
-      // Start UI playing state
-      isDidiPlaying = true;
-      elapsedSec = 0;
-      document.getElementById('didiWaveform').classList.add('playing');
-      document.getElementById('playIcon').classList.add('hidden');
-      document.getElementById('pauseIcon').classList.remove('hidden');
-      document.getElementById('audioStatusText').textContent =
-        chosenVoice ? `Playing voice note (${chosenVoice.name})...` : 'Playing voice note...';
-
-      timerInterval = setInterval(() => {
-        elapsedSec++;
-        const s = String(elapsedSec).padStart(2, '0');
-        document.getElementById('didiTimer').textContent = `0:${s} / 0:11`;
-        if (elapsedSec >= 16) stopDidiVoice();
-      }, 1000);
-
-      synth.cancel();
-      setTimeout(() => {
-        if (!isDidiPlaying) return;
-        const utterance = new SpeechSynthesisUtterance(textToSpeak);
-        if (chosenVoice) utterance.voice = chosenVoice;
-        utterance.lang = targetLang;
-        utterance.rate = 0.94;
-        utterance.pitch = 1.02;
-        utterance.volume = 1.0;
-        utterance.onend = () => stopDidiVoice();
-        utterance.onerror = () => {
-          stopDidiVoice();
-          document.getElementById('audioStatusText').textContent = 'Audio interrupted — ensure system volume is unmuted in Chrome/Edge.';
-        };
-        synth.speak(utterance);
-      }, 80);
+      speakFallbackSync();
     }
 
     // ==================== WORKOUT CHECKLIST ====================
@@ -1248,7 +1279,6 @@
       document.getElementById('out-tenure').textContent = `Avg tenure: ${avgTenureMonths.toFixed(1)} mos`;
       document.getElementById('out-ltvcac').textContent = cm > 0 ? ltvCac.toFixed(1) + 'x' : 'N/A';
 
-      // Waterfall
       document.getElementById('wf-rev').textContent = formatINR(price);
       document.getElementById('wf-cogs').textContent = '−' + formatINR(cogs);
       document.getElementById('wf-net').textContent = `${formatINR(cm)} (${cmPct.toFixed(1)}%)`;
@@ -1262,9 +1292,10 @@
       recalcEconomics();
     }
 
-    // Initialize defaults
+    // Initialize
     selectPersona('rohan', false);
     recalcEconomics();
+    detectHostedMp3s();
   </script>
 </body>
 </html>
